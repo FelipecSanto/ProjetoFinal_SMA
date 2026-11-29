@@ -1,0 +1,385 @@
+{
+  "descricao": "previsor do Trigger sombra: cifragens até a chave inteira (CPA real do Jean, configuração fixa) ≈ kappa × n_de_rho(rho médio do palpite certo na hipótese que mais vaza); kappa_q10 (quantil de 10%) é o conservador que os Triggers usam. O juiz usa a seção 'juiz'.",
+  "kappa_mediana": 1.07,
+  "kappa_q10": 0.8073,
+  "sigma_log": 0.2863,
+  "sementes": 30,
+  "por_config": {
+    "base": {
+      "rho": [
+        0.0878,
+        0.1836,
+        0.0469,
+        0.174
+      ],
+      "n_de_rho": 804.9,
+      "quebras": 30,
+      "sementes": 30,
+      "mediana": 900.0,
+      "q10": 695.0,
+      "kappa_mediana": 1.1181411973702886,
+      "kappa_q10": 0.8634534801915006
+    },
+    "quick": {
+      "rho": [
+        0.0893,
+        0.1875,
+        0.0492,
+        0.1664
+      ],
+      "n_de_rho": 771.0,
+      "quebras": 30,
+      "sementes": 30,
+      "mediana": 825.0,
+      "q10": 600.0,
+      "kappa_mediana": 1.0700415791342748,
+      "kappa_q10": 0.7782120575521998
+    },
+    "nobram": {
+      "rho": [
+        0.2098,
+        0.1047,
+        0.1998,
+        0.074
+      ],
+      "n_de_rho": 613.1,
+      "quebras": 30,
+      "sementes": 30,
+      "mediana": 600.0,
+      "q10": 495.0,
+      "kappa_mediana": 0.9785926593275335,
+      "kappa_q10": 0.8073389439452151
+    }
+  },
+  "juiz": {
+    "descricao": "juiz (modelo-limite, razão real e central): z = sqrt(N)·rho_ef + passeio aleatório de ruído (s = ruido), quebra em z ≥ Z_ESTRELA; rho_ef por configuração e hipótese reproduz a mediana do CPA real; s reproduz o espalhamento (sigma_log); progresso = z²/u_mediana; o central usa u_q10 (quantil de 10%)",
+    "ruido": 0.7888,
+    "sigma_log": 0.3028,
+    "u_mediana": 26.893,
+    "u_q10": 17.929,
+    "mediana_tipica": 900.0,
+    "rho_ef": {
+      "base": [
+        [
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508
+        ],
+        [
+          0.37789,
+          0.44215,
+          0.25511,
+          0.26853,
+          0.4108,
+          0.39197,
+          0.28544,
+          0.28104,
+          0.17286,
+          0.2523,
+          0.30026,
+          0.35868,
+          0.24096,
+          0.33318,
+          0.25845,
+          0.478
+        ],
+        [
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508
+        ],
+        [
+          0.205,
+          0.16904,
+          0.13838,
+          0.16473,
+          0.16632,
+          0.13406,
+          0.13888,
+          0.13812,
+          0.13651,
+          0.18572,
+          0.14078,
+          0.14849,
+          0.10418,
+          0.24672,
+          0.13007,
+          0.20655
+        ]
+      ],
+      "quick": [
+        [
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508
+        ],
+        [
+          0.43628,
+          0.4178,
+          0.27964,
+          0.27529,
+          0.39165,
+          0.31898,
+          0.251,
+          0.37647,
+          0.18306,
+          0.28031,
+          0.37828,
+          0.33745,
+          0.22069,
+          0.37151,
+          0.24524,
+          0.41015
+        ],
+        [
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508,
+          0.0508
+        ],
+        [
+          0.19499,
+          0.12818,
+          0.12976,
+          0.07634,
+          0.12733,
+          0.12153,
+          0.12295,
+          0.08652,
+          0.13592,
+          0.20169,
+          0.12337,
+          0.17841,
+          0.09339,
+          0.21815,
+          0.11655,
+          0.18248
+        ]
+      ],
+      "nobram": [
+        [
+          0.15803,
+          0.17009,
+          0.1946,
+          0.11402,
+          0.18996,
+          0.12843,
+          0.20624,
+          0.21252,
+          0.20557,
+          0.18386,
+          0.172,
+          0.13416,
+          0.21846,
+          0.18147,
+          0.21189,
+          0.27212
+        ],
+        [
+          0.09735,
+          0.09287,
+          0.13737,
+          0.10857,
+          0.15143,
+          0.09944,
+          0.13885,
+          0.10432,
+          0.09672,
+          0.15536,
+          0.13406,
+          0.11096,
+          0.15523,
+          0.09514,
+          0.11934,
+          0.14031
+        ],
+        [
+          0.36741,
+          0.32451,
+          0.38086,
+          0.59112,
+          0.4105,
+          0.28982,
+          0.36351,
+          0.21071,
+          0.3087,
+          0.31928,
+          0.32295,
+          0.37529,
+          0.32478,
+          0.30151,
+          0.33356,
+          0.32428
+        ],
+        [
+          0.05307,
+          0.05307,
+          0.05307,
+          0.05307,
+          0.05307,
+          0.05307,
+          0.05307,
+          0.05307,
+          0.05307,
+          0.05307,
+          0.05307,
+          0.05307,
+          0.05307,
+          0.05307,
+          0.05307,
+          0.05307
+        ]
+      ]
+    },
+    "por_config": {
+      "base": {
+        "reg_load": {
+          "quebras": "0/30",
+          "mediana": 10218.7,
+          "fonte": "SUPOSIÇÃO: nenhuma quebra até 4950; maior vazamento compatível (fração 1/120, 2 hipóteses sem quebra)",
+          "perfil": "igual nos 16 bytes"
+        },
+        "sbox_load": {
+          "quebras": "30/30",
+          "mediana": 900.0,
+          "fonte": "mediana medida",
+          "perfil": "por byte (medido)"
+        },
+        "reg_last": {
+          "quebras": "0/30",
+          "mediana": 10218.7,
+          "fonte": "SUPOSIÇÃO: nenhuma quebra até 4950; maior vazamento compatível (fração 1/120, 2 hipóteses sem quebra)",
+          "perfil": "igual nos 16 bytes"
+        },
+        "sbox_last": {
+          "quebras": "29/30",
+          "mediana": 2475.0,
+          "fonte": "mediana medida",
+          "perfil": "por byte (medido)"
+        },
+        "conferencia": {
+          "mediana_chave_inteira_cpa_real": 900.0,
+          "quebras_cpa_real": "30/30",
+          "previsao_do_juiz": 950.0,
+          "juiz_quebra_ate_o_fim": "100%"
+        }
+      },
+      "quick": {
+        "reg_load": {
+          "quebras": "0/30",
+          "mediana": 10218.7,
+          "fonte": "SUPOSIÇÃO: nenhuma quebra até 4950; maior vazamento compatível (fração 1/120, 2 hipóteses sem quebra)",
+          "perfil": "igual nos 16 bytes"
+        },
+        "sbox_load": {
+          "quebras": "30/30",
+          "mediana": 825.0,
+          "fonte": "mediana medida",
+          "perfil": "por byte (medido)"
+        },
+        "reg_last": {
+          "quebras": "0/30",
+          "mediana": 10218.7,
+          "fonte": "SUPOSIÇÃO: nenhuma quebra até 4950; maior vazamento compatível (fração 1/120, 2 hipóteses sem quebra)",
+          "perfil": "igual nos 16 bytes"
+        },
+        "sbox_last": {
+          "quebras": "16/30",
+          "mediana": 4550.0,
+          "fonte": "mediana medida",
+          "perfil": "por byte (medido)"
+        },
+        "conferencia": {
+          "mediana_chave_inteira_cpa_real": 825.0,
+          "quebras_cpa_real": "30/30",
+          "previsao_do_juiz": 850.0,
+          "juiz_quebra_ate_o_fim": "100%"
+        }
+      },
+      "nobram": {
+        "reg_load": {
+          "quebras": "30/30",
+          "mediana": 2050.0,
+          "fonte": "mediana medida",
+          "perfil": "por byte (medido)"
+        },
+        "sbox_load": {
+          "quebras": "30/30",
+          "mediana": 3100.0,
+          "fonte": "mediana medida",
+          "perfil": "por byte (medido)"
+        },
+        "reg_last": {
+          "quebras": "30/30",
+          "mediana": 600.0,
+          "fonte": "mediana medida",
+          "perfil": "por byte (medido)"
+        },
+        "sbox_last": {
+          "quebras": "0/30",
+          "mediana": 9428.2,
+          "fonte": "SUPOSIÇÃO: nenhuma quebra até 4950; maior vazamento compatível (fração 1/60, 1 hipóteses sem quebra)",
+          "perfil": "igual nos 16 bytes"
+        },
+        "conferencia": {
+          "mediana_chave_inteira_cpa_real": 600.0,
+          "quebras_cpa_real": "30/30",
+          "previsao_do_juiz": 650.0,
+          "juiz_quebra_ate_o_fim": "100%"
+        }
+      }
+    }
+  },
+  "dados": "2025"
+}

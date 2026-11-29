@@ -1,0 +1,13 @@
+config_2026_2,variante_2025_2,item,valor_2026_2,valor_2025_2,ttd90_2026_2,ttd90_2025_2,corr_tracos_por_cifragem
+a0b0,base,rho reg_load,0.0923,0.0878,,,
+a0b0,base,rho sbox_load,0.1893,0.1836,1600,1600,
+a0b0,base,rho reg_last,0.0438,0.0469,,,
+a0b0,base,rho sbox_last,0.184,0.174,,,
+a0b0,base,corrente média janela 1 (mA),55.181,51.576,,,0.9891
+a0b0,base,corrente média janela 11 (mA),54.294,50.935,,,0.9847
+a1b0,nobram,rho reg_load,0.2347,0.2098,3200,,
+a1b0,nobram,rho sbox_load,0.0777,0.1047,,,
+a1b0,nobram,rho reg_last,0.2285,0.1998,800,1600,
+a1b0,nobram,rho sbox_last,0.0495,0.074,,,
+a1b0,nobram,corrente média janela 1 (mA),68.502,60.754,,,0.9496
+a1b0,nobram,corrente média janela 11 (mA),78.082,72.939,,,0.9305

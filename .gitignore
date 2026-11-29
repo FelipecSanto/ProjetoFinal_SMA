@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+resultados/*.log
+!resultados/demo_exemplo.log
+# artefatos que o Vivado grava na pasta de onde é chamado
+hw/vivado/clockInfo.txt
+hw/vivado/retry_open_fs.log
+hw/vivado/vivado_featurestore.json
+hw/**/*.jou
+hw/**/*.str
+resultados/niveis/logs/

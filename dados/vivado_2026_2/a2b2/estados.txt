@@ -1,0 +1,1 @@
+4999 cifragens; estados iguais ao modelo Python em todos os ciclos: True; FIPS-197 C.1: ok (69c4e0d86a7b0430d8cdb78070b4c55a)

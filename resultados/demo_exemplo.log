@@ -1,0 +1,57 @@
+SMA em MASPY (nível 1, CPA real no ambiente): 2 setores [setor_0: {A0, A1, A2} | setor_1: {B0, B1}], 99 passos de 50 cifragens, ameaça continua, atacante normalizador, Trigger sombra, troca = 8 passos (projeção de 38 ms a 10000 cifragens/s, suposição), orçamento 40
+
+# Admin #> Starting MASPY Program - ver.2026.11.12
+Environment:FPGA> Environment FPGA created
+# Admin #> Starting All Agents
+# Admin #> Starting System
+[t=1] (1) setor_0_1 propõe melhor_troca: A0 -> A2 (U=-1.322, custo=1)
+[t=1] (1) setor_1_1 propõe melhor_troca: B0 -> B1 (U=-0.339, custo=1)
+[t=1] (2) escolha guarda a proposta de setor_0 (A0 -> A2)
+[t=1] (2) escolha guarda a proposta de setor_1 (B0 -> B1)
+[t=3] (3) trigger envia sinal: setor_0 (A0) urgência=0.64 (previsão do atacante sombra)
+[t=3] (4) escolha_1 executa trocarmodulo(A2, setor_0) pela ICAP (ocupada por 8 passos; orçamento restante 39)
+[t=6] (3) trigger envia sinal: setor_0 (A0) urgência=0.91 (previsão do atacante sombra)
+[t=7] (3) trigger envia sinal: setor_0 (A0) urgência=1.03 (previsão do atacante sombra)
+[t=11] (5) ambiente atualiza: setor_0 agora roda A2; configuração a2b0; o atacante (normalizador) guarda os traços que já registrou (nada é zerado)
+[t=11] (1) setor_0_1 propõe melhor_troca: A2 -> A0 (U=-0.571, custo=1)
+[t=11] (2) escolha guarda a proposta de setor_0 (A2 -> A0)
+[t=38] (3) trigger envia sinal: setor_1 (B0) urgência=0.63 (previsão do atacante sombra)
+[t=38] (4) escolha_1 executa trocarmodulo(B1, setor_1) pela ICAP (ocupada por 8 passos; orçamento restante 38)
+[t=46] (5) ambiente atualiza: setor_1 agora roda B1; configuração a2b1; o atacante (normalizador) guarda os traços que já registrou (nada é zerado)
+[t=46] (1) setor_1_1 propõe melhor_troca: B1 -> B0 (U=-0.566, custo=1)
+[t=46] (2) escolha guarda a proposta de setor_1 (B1 -> B0)
+[t=58] (3) trigger envia sinal: setor_1 (B1) urgência=0.84 (previsão do atacante sombra)
+[t=58] (4) escolha_1 executa trocarmodulo(B0, setor_1) pela ICAP (ocupada por 8 passos; orçamento restante 37)
+[t=66] (5) ambiente atualiza: setor_1 agora roda B0; configuração a2b0; o atacante (normalizador) guarda os traços que já registrou (nada é zerado)
+[t=66] (1) setor_1_1 propõe melhor_troca: B0 -> B1 (U=-0.549, custo=1)
+[t=66] (2) escolha guarda a proposta de setor_1 (B0 -> B1)
+[t=68] (3) trigger envia sinal: setor_1 (B0) urgência=1.01 (previsão do atacante sombra)
+[t=68] (4) escolha_1 executa trocarmodulo(B1, setor_1) pela ICAP (ocupada por 8 passos; orçamento restante 36)
+[t=76] (5) ambiente atualiza: setor_1 agora roda B1; configuração a2b1; o atacante (normalizador) guarda os traços que já registrou (nada é zerado)
+[t=76] (1) setor_1_1 propõe melhor_troca: B1 -> B0 (U=-0.566, custo=1)
+[t=76] (2) escolha guarda a proposta de setor_1 (B1 -> B0)
+[t=80] (3) trigger envia sinal: setor_1 (B1) urgência=1.26 (previsão do atacante sombra)
+[t=80] (4) escolha_1 executa trocarmodulo(B0, setor_1) pela ICAP (ocupada por 8 passos; orçamento restante 35)
+[t=88] (5) ambiente atualiza: setor_1 agora roda B0; configuração a2b0; o atacante (normalizador) guarda os traços que já registrou (nada é zerado)
+[t=88] (1) setor_1_1 propõe melhor_troca: B0 -> B1 (U=-0.549, custo=1)
+[t=88] (2) escolha guarda a proposta de setor_1 (B0 -> B1)
+[t=91] (3) trigger envia sinal: setor_1 (B0) urgência=1.42 (previsão do atacante sombra)
+[t=91] (4) escolha_1 executa trocarmodulo(B1, setor_1) pela ICAP (ocupada por 8 passos; orçamento restante 34)
+[t=99] (5) ambiente atualiza: setor_1 agora roda B1; configuração a2b1; o atacante (normalizador) guarda os traços que já registrou (nada é zerado)
+[t=99] (1) setor_1_1 propõe melhor_troca: B1 -> B0 (U=-0.566, custo=1)
+[t=99] (2) escolha guarda a proposta de setor_1 (B1 -> B0)
+# Admin #> Closing System
+# Admin #> Ending MASPY Program
+
+Resumo (simulação; nada medido em placa):
+  comprometido: 0
+  cifragens_ate_comprometimento: 4950
+  hipotese_comprometimento: 
+  corrente_media_mA: 167.873
+  n_trocas: 6
+  orcamento_gasto: 6.0
+  mensagens_melhor_troca: 8
+  mensagens_sinal: 8
+  latencia_sinal_troca_passos: 8.0
+  adiamentos_escolha_icap: 5
+  recusas_autenticacao: 0
