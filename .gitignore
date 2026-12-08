@@ -10,3 +10,5 @@ hw/vivado/vivado_featurestore.json
 hw/**/*.jou
 hw/**/*.str
 resultados/niveis/logs/
+# banco longo descomprimido (ferramentas/montar_banco_longo.py)
+banco_longo/

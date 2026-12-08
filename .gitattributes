@@ -3,3 +3,4 @@
 *.vhd text eol=lf
 *.v text eol=lf
 *.hex text eol=lf
+*.gz binary

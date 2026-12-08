@@ -178,7 +178,9 @@ Os scripts estão em [`hw/vivado/`](hw/vivado) e o passo a passo em [`hw/README.
    trabalho. Se o Windows (Smart App Control) bloquear o executável do xsim,
    [`xsim_pedaco.tcl`](hw/vivado/xsim_pedaco.tcl) roda a simulação de um pedaço de dentro do Vivado, e
    [`xsim_pedaco_batch.tcl`](hw/vivado/xsim_pedaco_batch.tcl) faz o mesmo em modo batch (`XSIM_VIVADO=1` no
-   `run_combo.sh`). O banco longo não está no repositório.
+   `run_combo.sh`). Os traços longos de a0b0, a1b0, a0b1 e a1b1 estão em `dados/vivado_2026_2_longo/`, comprimidos;
+   [`ferramentas/montar_banco_longo.py`](ferramentas/montar_banco_longo.py) os descomprime num banco, sem o Vivado.
+   Os do a2b1 não estão no repositório.
 
 [`hw/conferir_estados.py`](hw/conferir_estados.py) confere os estados gravados pelos testbenches contra o modelo
 Python. Os arquivos terminados em `_jean` ([`run_overnight_jean.sh`](hw/vivado/run_overnight_jean.sh),
@@ -729,8 +731,15 @@ Políticas que o `sma_longo_baselines.py` aceita em `--politicas`, além das do 
 - `sma_contagem+4`: o sinal chega 4 passos depois (atraso de disparo);
 - `sma_contagem_sem_reserva`: a regra do Setor anterior à reserva de diversidade.
 
-Memória: cada processo carrega o banco de cada combinação do catálogo (≈ 1,5 GB por combinação). Ajuste
-`--trabalhadores` à RAM da máquina.
+Memória: cada processo carrega o banco e a tabela de hipóteses das ~100.000 cifragens; com um catálogo de 4
+combinações, chega a ≈ 4 GB. Ajuste `--trabalhadores` à RAM da máquina.
+
+O caminho do resultado com os dois setores trocando ({A0, A1} × {B0, B1}):
+[`run_longo.sh`](hw/vivado/run_longo.sh) e [`juntar_pedacos.py`](ferramentas/juntar_pedacos.py) geram o banco (ou
+[`montar_banco_longo.py`](ferramentas/montar_banco_longo.py), a partir dos traços do repositório);
+[`sma_longo.py`](ferramentas/sma_longo.py) roda o SMA e as fixas;
+[`sma_longo_baselines.py`](ferramentas/sma_longo_baselines.py), "trocar sempre" e a detecção; e
+[`comparar_longo.py`](ferramentas/comparar_longo.py) faz as tabelas, o teste do sinal e a contagem de trocas por setor.
 
 ---
 
@@ -799,6 +808,8 @@ Memória: cada processo carrega o banco de cada combinação do catálogo (≈ 1
 | `vivado_2026_2/<combinação>/estados.txt` | resultado da conferência dos estados | idem |
 | `vivado_2026_2/<combinação>/*.rpt` | relatórios de área (`utilization`), tempo (`timing`) e potência sem vetores | idem |
 | `vivado_2025_2/<variante>/` | o mesmo para o circuito inteiro (base, explore, quick, nobram) | rodada do Jean no Vivado 2025.2 |
+| `vivado_2026_2_longo/<combinação>/power.csv.gz` | corrente de 99.995 cifragens de a0b0, a1b0, a0b1 e a1b1, comprimida | Vivado 2026.2 (`run_longo.sh` e `juntar_pedacos.py`) |
+| `vivado_2026_2_longo/pts_100000.hex.gz` | os 100.000 textos claros que entraram no Vivado; o traço i é o do texto i | o gerador do Jean (semente 2026) |
 | [`catalogo.csv`](dados/catalogo.csv) | catálogo do circuito inteiro (2025.2) | `catalogo_gerar.py` |
 | [`catalogo_setores.csv`](dados/catalogo_setores.csv) | catálogo por setor (2026.2): limites, rho por hipótese, corrente, área, critério | `catalogo_setores.py` |
 | [`combinacoes_2026_2.csv`](dados/combinacoes_2026_2.csv) | as 9 combinações: rho, TTD90, quantis do CPA real, corrente, área, conferência | `catalogo_setores.py` |
@@ -818,6 +829,8 @@ números medidos não mudaram.
 | [`niveis/2026/resumo.md`](resultados/niveis/2026/resumo.md) | **as tabelas principais**: QP1 (níveis 1 e 2), validação, QP2, duração da troca, QP3, pesos e verificação |
 | `niveis/2026/*.csv` | uma linha por execução (bloco, cenário, política, semente e métricas) |
 | [`niveis/2026/sma_a0a1b0_100k_ingenuo.csv`](resultados/niveis/2026/sma_a0a1b0_100k_ingenuo.csv), [`..._normalizador.csv`](resultados/niveis/2026/sma_a0a1b0_100k_normalizador.csv) | SMA × configurações fixas no catálogo {A0, A1} × {B0}, até 99.950 cifragens (`ferramentas/sma_longo.py`) |
+| [`niveis/2026/sma_a0a1b0b1_100k_ingenuo.csv`](resultados/niveis/2026/sma_a0a1b0b1_100k_ingenuo.csv), [`..._normalizador.csv`](resultados/niveis/2026/sma_a0a1b0b1_100k_normalizador.csv) | o mesmo no catálogo {A0, A1} × {B0, B1}, em que os dois setores trocam |
+| [`niveis/2026/baselines_a0a1b0b1_100k_ingenuo.csv`](resultados/niveis/2026/baselines_a0a1b0b1_100k_ingenuo.csv), [`..._normalizador.csv`](resultados/niveis/2026/baselines_a0a1b0b1_100k_normalizador.csv) | "trocar sempre" e detecção no mesmo catálogo (`ferramentas/sma_longo_baselines.py`) |
 | [`niveis/2026/catalogos_fracos_n1.csv`](resultados/niveis/2026/catalogos_fracos_n1.csv), [`..._normalizador.csv`](resultados/niveis/2026/catalogos_fracos_n1_normalizador.csv) | SMA × cada combinação fixa em 4 catálogos de módulos fracos, até 4.950 cifragens (`ferramentas/sma_catalogos_fracos.py`) |
 | [`niveis/2025/resumo.md`](resultados/niveis/2025/resumo.md) | a mesma avaliação com o circuito inteiro (catálogo {base, nobram}) |
 | [`catalogo_setores.md`](resultados/catalogo_setores.md) | tabelas do catálogo por setor e a matriz das combinações |
@@ -841,6 +854,8 @@ Todos rodam da raiz do repositório, com `python -m ferramentas.<nome>` (`--help
 | Arquivo | Papel | Precisa do banco longo? |
 |---|---|---|
 | [`juntar_pedacos.py`](ferramentas/juntar_pedacos.py) | junta os pedaços da rodada longa do Vivado num banco por combinação e confere contra os 4.999 traços do repositório | precisa dos pedaços |
+| [`montar_banco_longo.py`](ferramentas/montar_banco_longo.py) | descomprime os traços longos do repositório num banco e confere contra os 4.999 traços | gera o banco |
+| [`comparar_longo.py`](ferramentas/comparar_longo.py) | tabelas SMA × fixas × "trocar sempre" × detecção, teste do sinal e, com `--banco`, trocas por setor | só para as trocas por setor |
 | [`cpa_longo.py`](ferramentas/cpa_longo.py) | só o CPA, sem SMA: cifragens até a chave de cada combinação fixa | sim |
 | [`sma_longo.py`](ferramentas/sma_longo.py) | SMA (contagem e sombra) × configurações fixas, em 5 durações de troca | sim |
 | [`sma_longo_baselines.py`](ferramentas/sma_longo_baselines.py) | "trocar sempre", "detecção" e variações do SMA (ameaça intermitente, limiar, atraso de disparo), com latência, uso da ICAP e mensagens | sim |
@@ -883,8 +898,11 @@ repositório:
 | `python -m sma_fpga.niveis` | a avaliação inteira com 30 sementes | ≈ 1 h |
 | fluxo do Vivado em `hw/` | refaz os `power.csv` das 9 combinações | ≈ 4,5 h, 3 em paralelo |
 | `python -m ferramentas.sma_catalogos_fracos --saida <csv>` | SMA × fixas nos catálogos de módulos fracos | ≈ 3 min |
-| `bash hw/vivado/run_longo.sh "a0b0 a1b0"` e `python -m ferramentas.juntar_pedacos --destino <pasta> a0b0 a1b0` | refaz o banco longo de duas combinações | ≈ 9 a 10 h |
-| `python -m ferramentas.sma_longo --banco <pasta> --catalogo "A0,A1;B0" --saida <csv>` | SMA × fixos até 99.950 cifragens (repita com `--atacante normalizador`) | minutos |
+| `python -m ferramentas.montar_banco_longo` | descomprime os traços longos em `banco_longo/`, sem o Vivado | ≈ 1 min |
+| `python -m ferramentas.comparar_longo` | tabelas e testes dos CSVs das rodadas longas | segundos |
+| `python -m ferramentas.sma_longo --banco banco_longo --catalogo "A0,A1;B0,B1" --saida <csv>` | SMA × fixos até 99.950 cifragens (repita com `--atacante normalizador`) | minutos |
+| `python -m ferramentas.sma_longo_baselines --banco banco_longo --catalogo "A0,A1;B0,B1" --saida <csv>` | "trocar sempre" e detecção (idem) | minutos |
+| `bash hw/vivado/run_longo.sh "a0b0 a1b0"` e `python -m ferramentas.juntar_pedacos --destino <pasta> a0b0 a1b0` | refaz no Vivado o banco longo de duas combinações | ≈ 9 a 10 h |
 
 Os comandos com `--saida` pedem um arquivo: sem ele, o `sma_catalogos_fracos` grava por cima do CSV do repositório.
 

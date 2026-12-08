@@ -1,15 +1,15 @@
-"""SMA × configurações fixas com o CPA REAL do atacante ingênuo, no banco longo (~40.000 traços).
+"""SMA × configurações fixas com o CPA REAL no banco longo (até ~100.000 traços).
 
-É o nível 1 (ambiente_cpa.SimuladorCPA, o atacante é o juiz) com horizonte de até 39.950 cifragens, em vez
-de 4.950. O banco longo só tem as combinações que foram simuladas no Vivado por mais tempo (a0b1 e a2b1), então o
-catálogo aqui é o que cabe nelas: setor A = {A0, A2}, setor B = {B1}. É um SMA menor que o do nível 1 de 4.950
-(A0, A1, A2 × B0, B1), com os mesmos agentes, limites e parâmetros; os resultados valem para este catálogo.
+É o nível 1 (ambiente_cpa.SimuladorCPA, o atacante é o juiz) com horizonte de até 99.950 cifragens, em vez
+de 4.950. O catálogo (`--catalogo`) só pode usar combinações com traços longos (a0b0, a1b0, a0b1, a1b1 e a2b1),
+com os mesmos agentes, limites e parâmetros do nível 1; os resultados valem para o catálogo escolhido.
 
-Políticas: nunca (fica em A0+B1, o "fixo barato"), mais_seguro_fixo (A2+B1), sma_contagem e sma_sombra em
-5 durações de troca (50, 100, 200, 400 e 850 cifragens). 30 ordens de traços (semente = ordem). Atacante ingênuo,
-ameaça contínua, sem reaproveitar traços.
+Com o catálogo padrão, {A0, A2} × {B1}, as políticas fixas são nunca (A0+B1, o "fixo barato") e mais_seguro_fixo
+(A2+B1); com outro, cada combinação fixa é medida direto com o CPA. Além delas, sma_contagem e sma_sombra em
+5 durações de troca (50, 100, 200, 400 e 850 cifragens). 30 ordens de traços (semente = ordem), atacante ingênuo ou
+normalizador, ameaça contínua, sem reaproveitar traços.
 
-Uso: python -m ferramentas.sma_longo --banco D:/sma_pf_vivado/longo --saida D:/sma_pf_vivado/longo/sma_longo_40k.csv
+Uso: python -m ferramentas.sma_longo --banco banco_longo --catalogo "A0,A1;B0,B1" --saida <csv> [--atacante normalizador]
 """
 from __future__ import annotations
 

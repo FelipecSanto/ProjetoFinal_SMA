@@ -86,6 +86,7 @@ Saídas: `resultados/niveis/2026/resumo.md` (QP1, QP2, QP3, validação, duraç�
 | `sma_fpga/demo.py` | demonstração em MASPY |
 | `ferramentas/` | rodadas longas com CPA real (até 99.950 cifragens), "trocar sempre" e detecção, custos e sensibilidade ([abaixo](#rodadas-longas-com-cpa-real-100-mil-cifragens)) |
 | `dados/vivado_2026_2/`, `dados/vivado_2025_2/` | `power.csv`, `pts.hex` e relatórios de área, tempo e potência |
+| `dados/vivado_2026_2_longo/` | traços longos (99.995) de a0b0, a1b0, a0b1 e a1b1, comprimidos, e os textos claros |
 
 ### Decisão técnica: MASPY e reprodutibilidade
 
@@ -242,7 +243,7 @@ bitstream parcial do AES) e a chave é de teste.
 | Critério de diversidade | correlação ≤ 0,80 nas duas janelas com cada módulo já aceito do setor | **escolha deste trabalho** |
 | Pesos da utilidade, limiar, níveis, frescor | w = 1 / 0,1 / 0,5; 0,6 (0,6 / 0,8 / 0,95); 1 − 0,5^idade | **suposição** |
 | Proteção útil de um módulo (utilidade do Setor) | (limite − antecipação) ÷ (maior limite − antecipação); módulo com limite ≤ antecipação só é candidato pela reserva de diversidade | **escolha deste trabalho** |
-| Traços longos de a0b0, a1b0, a0b1 e a2b1 | 99.995 por combinação, fora do repositório | **medido em simulação**, Vivado 2026.2 |
+| Traços longos de a0b0, a1b0, a0b1, a1b1 e a2b1 | 99.995 por combinação; os quatro primeiros em `dados/vivado_2026_2_longo/` (comprimidos), o a2b1 fora do repositório | **medido em simulação**, Vivado 2026.2 |
 | Detector da linha de base "detecção" | acerta 90% e dá alarme falso em 1% dos passos | **suposição** |
 
 ## Linhas de base e controladores centrais
@@ -321,9 +322,9 @@ longo do cenário (a energia de cada reconfiguração não entra).
 
 ## Rodadas longas com CPA real (100 mil cifragens)
 
-O nível 1 do `niveis.py` para em 4.950 cifragens. Para ir além sem o modelo-limite, as combinações a0b0, a1b0, a0b1 e
-a2b1 foram simuladas no Vivado até 99.995 traços cada. O atacante, os agentes e os parâmetros são os do nível 1, com
-30 ordens de traços e ameaça contínua. "SMA" aqui é o Trigger contagem; mediana de cifragens até a chave.
+O nível 1 do `niveis.py` para em 4.950 cifragens. Para ir além sem o modelo-limite, as combinações a0b0, a1b0, a0b1,
+a1b1 e a2b1 foram simuladas no Vivado até 99.995 traços cada. O atacante, os agentes e os parâmetros são os do nível 1,
+com 30 ordens de traços e ameaça contínua. "SMA" aqui é o Trigger contagem; mediana de cifragens até a chave.
 
 **Módulos fracos, {A0, A1} × {B0}** (só o setor A troca; as duas configurações fixas quebram). Todas as células
 quebraram em 30 de 30 ordens. Dados: `resultados/niveis/2026/sma_a0a1b0_100k_*.csv`.
@@ -336,6 +337,35 @@ quebraram em 30 de 30 ordens. Dados: `resultados/niveis/2026/sma_a0a1b0_100k_*.c
 
 O SMA adia a quebra, não a impede. Boa parte do ganho contra o ingênuo vem de ele não descontar a diferença de
 corrente média entre A0 e A1; o número conservador é o do normalizador (2,1 e 3,6 vezes os fixos).
+
+**Os dois setores trocando, {A0, A1} × {B0, B1}.** As quatro configurações fixas quebram, e todas as células quebraram
+em 30 de 30 ordens. Dados: `resultados/niveis/2026/sma_a0a1b0b1_100k_*.csv` e `baselines_a0a1b0b1_100k_*.csv`.
+
+| | A0+B0 fixo | A1+B0 fixo | A0+B1 fixo | A1+B1 fixo |
+|---|---|---|---|---|
+| Cifragens até a chave (os dois atacantes) | 750 | 425 | 4.500 | 2.725 |
+| Corrente | 55 mA | 73 mA | 72 mA | 77 mA |
+
+| Atacante | Política | troca de 50 | 100 | 200 | 400 | 850 |
+|---|---|---|---|---|---|---|
+| ingênuo | SMA | 25.200 | 27.475 | 17.250 | 32.100 | 750 |
+| ingênuo | trocar sempre | 17.975 | 18.875 | 17.425 | 18.025 | 750 |
+| ingênuo | resposta à detecção | 18.250 | 18.900 | 18.425 | 19.950 | 750 |
+| normalizador | SMA | 1.875 | 1.775 | 1.575 | 1.450 | 750 |
+| normalizador | trocar sempre | 1.350 | 1.450 | 1.200 | 1.100 | 750 |
+| normalizador | resposta à detecção | 1.325 | 1.350 | 1.200 | 1.100 | 750 |
+
+- **Contra o ingênuo** o SMA ganha das quatro fixas (com troca de 50 a 400, de 3,8 a 7,1 vezes a melhor, A0+B1), com
+  68 a 70 mA contra 72 mA dela. Contra "trocar sempre" e a detecção, ordem a ordem (teste do sinal pareado), ele fica à
+  frente com troca de 50, 100 e 400 (p ≤ 0,043) e não há diferença com 200.
+- **Contra o normalizador** o SMA fica à frente das duas políticas com troca de 50 a 200 (p < 0,001), mas **perde para
+  as fixas A0+B1 e A1+B1** (com troca de 50, a diferença para a A1+B1 não é clara ordem a ordem).
+- Os dois setores trocam: com troca de 200 e o ingênuo, em média 55 trocas no setor A e 27 no setor B por ordem.
+- Em relação ao catálogo {A0, A1} × {B0}, o SMA contra o ingênuo sobe de 15.475 para 25.200 a 27.475 com troca de 50 e
+  100; com 200 fica em 17.250, sem diferença clara.
+- Ressalvas: em 1 das 30 ordens a chave sai com 350 cifragens, antes de a proteção entrar; o resultado do SMA não varia
+  de forma monótona com a duração da troca, e o motivo não foi investigado; ameaça intermitente, custos e sensibilidade
+  não foram rodados neste catálogo.
 
 **Módulos mais resistentes, {A0, A2} × {B1}** (o CSV desta rodada não está no repositório; refaça com
 `ferramentas/sma_longo.py`), nos dois atacantes:
@@ -355,15 +385,26 @@ combinações. Nada mostra que o A2+B1 nunca quebre: uma das hipóteses ainda av
 todos (medianas de 950 a 2.075). Nessas durações, onde o catálogo tem um módulo forte (A2, B1), a melhor configuração
 fixa que o usa protege mais que o SMA contra o normalizador.
 
-**Como refazer** (a partir da raiz; `<pasta>` é onde fica o banco longo):
+**Como refazer** (a partir da raiz). Não precisa do Vivado: os traços longos de a0b0, a1b0, a0b1 e a1b1 vêm no
+repositório. Cada processo das rodadas longas chega a ≈ 4 GB de RAM (`--trabalhadores`, padrão 4).
 
 ```bash
-bash hw/vivado/run_longo.sh "a0b0 a1b0"                      # Vivado, horas; ver o cabeçalho do script
-python -m ferramentas.juntar_pedacos --destino <pasta> a0b0 a1b0
-python -m ferramentas.sma_longo --banco <pasta> --catalogo "A0,A1;B0" --saida <csv>   # e --atacante normalizador
-python -m ferramentas.sma_longo_baselines --banco <pasta> --saida <csv>     # "trocar sempre" e detecção
+python -m ferramentas.montar_banco_longo                      # descomprime os traços longos em banco_longo/
+python -m ferramentas.comparar_longo                          # tabelas e testes dos CSVs do repositório
+python -m ferramentas.comparar_longo --banco banco_longo      # e conta as trocas por setor
+python -m ferramentas.sma_longo --banco banco_longo --catalogo "A0,A1;B0,B1" --saida <csv>            # SMA e fixas
+python -m ferramentas.sma_longo_baselines --banco banco_longo --catalogo "A0,A1;B0,B1" --saida <csv>  # sempre e detecção
 python -m ferramentas.sma_catalogos_fracos --saida <csv>      # não precisa do banco longo
 python -m ferramentas.qp3_custos --saida <csv> --conferir     # latência, ICAP e mensagens (nível 2)
+```
+
+Os dois comandos de comparação aceitam `--atacante normalizador`, e `--catalogo "A0,A1;B0"` refaz o catálogo em que só
+o setor A troca. Para gerar os traços de novo no Vivado (várias horas; os textos são o `pts_100000.hex.gz` da pasta dos
+traços longos, descomprimido na pasta de trabalho):
+
+```bash
+XSIM_VIVADO=1 MAXTENT=25 bash hw/vivado/run_longo.sh "a1b1" 5 5   # ver o cabeçalho do script
+python -m ferramentas.juntar_pedacos --destino <pasta> a1b1
 ```
 
 O `sma_longo_baselines.py` também faz a ameaça intermitente (`--ameaca intermitente`) e a sensibilidade ao limiar e ao
