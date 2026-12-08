@@ -248,11 +248,12 @@ def duracao_troca(cfg: Config) -> int:
     return cfg.passos_reconfig() * cfg.cifragens_por_passo
 
 
-def parametros_sma(cfg: Config, w3: float = 0.5) -> ParametrosSMA:
+def parametros_sma(cfg: Config, w3: float = 0.5, reserva: bool = True) -> ParametrosSMA:
     """Parâmetros do SMA nos níveis 1 e 2: os dois Triggers (e a proteção útil do Setor) antecipam a duração
     da troca do cenário. O central justo recebe estes mesmos parâmetros; o central informado usa a mesma duração
-    (sim.d_reconfig) na projeção dele."""
-    return ParametrosSMA(antecipacao=duracao_troca(cfg), fonte_limite="q10", w3=w3)
+    (sim.d_reconfig) na projeção dele. `reserva` é a reserva de diversidade do Setor (logica.ParametrosSMA), que é a
+    regra do SMA; `reserva=False` reproduz a regra anterior (traços de 06/12/2026 e antes), só para comparação."""
+    return ParametrosSMA(antecipacao=duracao_troca(cfg), fonte_limite="q10", w3=w3, reserva_diversidade=reserva)
 
 
 def politicas_nivel(w3: float = 0.5):

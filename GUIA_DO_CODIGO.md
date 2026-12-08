@@ -38,9 +38,9 @@ troca é feita pela **ICAP**, a porta interna de configuração da FPGA, que faz
 
 | Agente | Tipo | Pergunta que responde | Onde está a decisão |
 |---|---|---|---|
-| Trigger | baseado em objetivos | **quando** trocar: prevê se o atacante vai alcançar o limite de traços | [`LogicaTrigger`](sma_fpga/logica.py#L156) e [`LogicaTriggerSombra`](sma_fpga/logica.py#L212) |
-| Escolha | baseado em utilidade | **qual setor** trocar e **em que ordem**, já que a ICAP faz uma troca por vez | [`LogicaEscolha`](sma_fpga/logica.py#L273) |
-| Setor (um por setor) | baseado em utilidade | **para qual módulo** o seu setor deve ir | [`LogicaSetor`](sma_fpga/logica.py#L83) |
+| Trigger | baseado em objetivos | **quando** trocar: prevê se o atacante vai alcançar o limite de traços | [`LogicaTrigger`](sma_fpga/logica.py#L166) e [`LogicaTriggerSombra`](sma_fpga/logica.py#L222) |
+| Escolha | baseado em utilidade | **qual setor** trocar e **em que ordem**, já que a ICAP faz uma troca por vez | [`LogicaEscolha`](sma_fpga/logica.py#L283) |
+| Setor (um por setor) | baseado em utilidade | **para qual módulo** o seu setor deve ir | [`LogicaSetor`](sma_fpga/logica.py#L90) |
 
 **O ambiente.** Nada aqui roda em placa. O consumo de cada cifragem é a estimativa do Vivado, a partir da simulação
 temporizada do circuito ([seção 3](#3-do-hardware-aos-dados)). O ambiente simulado ([seção 4](#4-o-ambiente-simulado))
@@ -71,9 +71,9 @@ VHDL dos módulos (hw/vhdl) ──Vivado 2026.2──▶ power.csv de cada combi
 
 | QP | Pergunta | Bloco da avaliação |
 |---|---|---|
-| QP1 | Em que condições o SMA compensa, em relação a estratégias simples? | `n1`, `n2` e `troca` em [`niveis.py`](sma_fpga/niveis.py#L380) |
-| QP2 | O catálogo precisa de módulos realmente diferentes? | `qp2` em [`niveis.py`](sma_fpga/niveis.py#L408) e o critério de diversidade em [`catalogo_setores.py`](sma_fpga/catalogo_setores.py#L146) |
-| QP3 | SMA descentralizado × controlador central, com N = 2, 4 e 8 setores | `qp3` em [`niveis.py`](sma_fpga/niveis.py#L427) |
+| QP1 | Em que condições o SMA compensa, em relação a estratégias simples? | `n1`, `n2` e `troca` em [`niveis.py`](sma_fpga/niveis.py#L381) |
+| QP2 | O catálogo precisa de módulos realmente diferentes? | `qp2` em [`niveis.py`](sma_fpga/niveis.py#L409) e o critério de diversidade em [`catalogo_setores.py`](sma_fpga/catalogo_setores.py#L146) |
+| QP3 | SMA descentralizado × controlador central, com N = 2, 4 e 8 setores | `qp3` em [`niveis.py`](sma_fpga/niveis.py#L428) |
 
 ---
 
@@ -88,7 +88,8 @@ VHDL dos módulos (hw/vhdl) ──Vivado 2026.2──▶ power.csv de cada combi
 ├── .gitignore, .gitattributes
 ├── sma_fpga/                 o pacote Python: ambiente, atacante, agentes, avaliação
 │   └── externo/              modelo do AES em Python (código do Jean, sem alterações)
-├── tests/                    95 testes (pytest)
+├── tests/                    97 testes (pytest)
+├── ferramentas/              rodadas longas com CPA real (100 mil cifragens), custos e sensibilidade
 ├── hw/                       hardware: VHDL dos módulos, scripts do Vivado e da simulação
 │   ├── vhdl/                 o AES iterativo e os módulos A2, B1, B2
 │   ├── vivado/               scripts de implementação, simulação temporizada e potência
@@ -127,7 +128,7 @@ As 4 hipóteses de vazamento do CPA do Jean apontam para duas partes do circuito
 | A | as S-boxes (16 do SubBytes e 4 da expansão de chave) | `sbox_load`, `sbox_last` |
 | B | o registrador de estado + a AddRoundKey | `reg_load`, `reg_last` |
 
-No código, essa associação está em [`hipoteses_por_papel`](sma_fpga/logica.py#L200). O Trigger sombra a usa para
+No código, essa associação está em [`hipoteses_por_papel`](sma_fpga/logica.py#L210). O Trigger sombra a usa para
 saber de qual setor é cada hipótese.
 
 ### 3.2 Os módulos de cada setor
@@ -170,6 +171,14 @@ Os scripts estão em [`hw/vivado/`](hw/vivado) e o passo a passo em [`hw/README.
    cópia para `dados/vivado_2026_2/<combinação>/`.
 4. [`hw/vivado/run_all.sh`](hw/vivado/run_all.sh): roda as 9 combinações de [`combos.conf`](hw/vivado/combos.conf),
    3 em paralelo.
+5. **Rodada longa (até 100.000 cifragens).** [`hw/vivado/run_longo.sh`](hw/vivado/run_longo.sh) chama o `run_combo.sh`
+   em pedaços de 20.000 textos (o 4º argumento é o deslocamento do pedaço), e
+   [`ferramentas/juntar_pedacos.py`](ferramentas/juntar_pedacos.py) junta os pedaços num banco de 99.995 traços por
+   combinação. Os textos vêm de `pts_100000.hex`, gerado com o mesmo gerador do Jean (semente 2026), na pasta de
+   trabalho. Se o Windows (Smart App Control) bloquear o executável do xsim,
+   [`xsim_pedaco.tcl`](hw/vivado/xsim_pedaco.tcl) roda a simulação de um pedaço de dentro do Vivado, e
+   [`xsim_pedaco_batch.tcl`](hw/vivado/xsim_pedaco_batch.tcl) faz o mesmo em modo batch (`XSIM_VIVADO=1` no
+   `run_combo.sh`). O banco longo não está no repositório.
 
 [`hw/conferir_estados.py`](hw/conferir_estados.py) confere os estados gravados pelos testbenches contra o modelo
 Python. Os arquivos terminados em `_jean` ([`run_overnight_jean.sh`](hw/vivado/run_overnight_jean.sh),
@@ -211,7 +220,7 @@ certo, por hipótese e por byte. Calcula também a média e o desvio da corrente
 ### 3.5 Os catálogos e o limite de traços
 
 O **limite de traços** de um módulo é quantas cifragens o atacante precisa para ter a chave. Há três fontes, escolhidas
-por [`_limite`](sma_fpga/logica.py#L74):
+por [`_limite`](sma_fpga/logica.py#L81):
 
 | Fonte | O que é | Onde é calculada |
 |---|---|---|
@@ -414,36 +423,43 @@ Os parâmetros ficam em [`ParametrosSMA`](sma_fpga/logica.py#L25), e todos são 
 | `r_frescor` | 0,5 | penalidade de um módulo usado há pouco |
 | `antecipacao` | 0 (400 nos níveis 1 e 2) | cifragens que uma troca leva |
 | `fonte_limite` | `ttd90` (`q10` nos níveis 1 e 2) | fonte do limite de traços |
+| [`reserva_diversidade`](sma_fpga/logica.py#L37) | ligada | se nenhum módulo protege além da troca, o Setor ainda propõe um diverso ([seção 6.1](#61-agente-de-setor-para-qual-módulo)) |
+| [`atraso_sinal`](sma_fpga/logica.py#L42) | 0 | passos até o sinal chegar à Escolha; só para medir a sensibilidade, e só no motor puro |
 
 As mensagens são classes imutáveis:
-- [`MelhorTroca`](sma_fpga/logica.py#L43): do Setor para a Escolha;
-- [`Sinal`](sma_fpga/logica.py#L54): do Trigger para a Escolha;
-- [`Decisao`](sma_fpga/logica.py#L67): da Escolha para o ambiente.
+- [`MelhorTroca`](sma_fpga/logica.py#L50): do Setor para a Escolha;
+- [`Sinal`](sma_fpga/logica.py#L61): do Trigger para a Escolha;
+- [`Decisao`](sma_fpga/logica.py#L74): da Escolha para o ambiente.
 
 ### 6.1 Agente de Setor: para qual módulo
 
-[`LogicaSetor`](sma_fpga/logica.py#L83) é um agente baseado em utilidade. Ele percebe `modulo(atual, mod)` e mantém o
-catálogo do seu setor. Sempre que o módulo ativo muda ([`perceber_modulo`](sma_fpga/logica.py#L138)), recalcula a
+[`LogicaSetor`](sma_fpga/logica.py#L90) é um agente baseado em utilidade. Ele percebe `modulo(atual, mod)` e mantém o
+catálogo do seu setor. Sempre que o módulo ativo muda ([`perceber_modulo`](sma_fpga/logica.py#L145)), recalcula a
 utilidade de cada outro módulo e envia `melhor_troca` com o de maior utilidade. As propostas ficam **sempre prontas**:
 é a diferença em relação ao Contract Net clássico, em que as propostas só são feitas depois de um pedido.
 
-A utilidade ([`utilidade`](sma_fpga/logica.py#L132)) é:
+A utilidade ([`utilidade`](sma_fpga/logica.py#L139)) é:
 
 ```
 U(m) = w1 × ganho_seguranca(m) − w2 × custo_da_troca − w3 × corrente_relativa(m)
 ganho_seguranca(m) = protecao_util(m) × diversidade(ativo, m) × frescor(m)
 ```
 
-- **[`protecao_util`](sma_fpga/logica.py#L121)** = (limite(m) − a) ÷ (maior limite − a), com a = antecipação. O
+- **[`protecao_util`](sma_fpga/logica.py#L128)** = (limite(m) − a) ÷ (maior limite − a), com a = antecipação. O
   Trigger pede a próxima troca quando exposição + a chega ao limite. Então, depois de entrar, um módulo protege só
   limite − a cifragens. Se o limite de um módulo é ≤ a, ele **chega vencido**: o Setor nem o considera candidato
-  ([linha 147](sma_fpga/logica.py#L147)). Com a troca de 400 cifragens, isso tira a A1, cujo limite é 300.
+  ([linha 154](sma_fpga/logica.py#L154)). Com a troca de 400 cifragens, isso tira a A1, cujo limite é 300.
+- **Reserva de diversidade** ([linha 155](sma_fpga/logica.py#L155)): se **nenhum** outro módulo protege além da troca,
+  o Setor ainda propõe o de melhor utilidade entre os que têm traços diferentes dos do módulo ativo. Sem isso o SMA
+  parava de trocar e virava um módulo fixo quando a troca era lenta; alternar ainda atrapalha o atacante que mistura os
+  traços de configurações diferentes (o ingênuo). É a regra do SMA desde 06/12/2026;
+  `reserva_diversidade=False` reproduz a regra anterior.
 - **diversidade** = 1 − fator(ativo, m). Nos níveis 1 e 2, o fator é a crença
   [`DiversidadeHipoteses`](sma_fpga/catalogo.py#L128): o cosseno entre os vetores de rho por hipótese dos dois
   módulos, que vale 1 se eles vazam pelas mesmas hipóteses. No modelo antigo, o fator é o
   [`Aproveitamento`](sma_fpga/catalogo.py#L99) da premissa. A escolha entre os dois está em
   [`crenca_do_setor`](sma_fpga/motor.py#L41).
-- **[`frescor`](sma_fpga/logica.py#L115)** = 1 − 0,5^idade, em que a idade é o número de trocas desde que o módulo
+- **[`frescor`](sma_fpga/logica.py#L122)** = 1 − 0,5^idade, em que a idade é o número de trocas desde que o módulo
   saiu. Um módulo usado há pouco vale menos, porque o atacante pode ainda guardar traços dele.
 
 ### 6.2 Agente Trigger: quando trocar
@@ -453,10 +469,10 @@ MASPY, ele é uma crença explícita ([`AgenteTrigger`](sma_fpga/agentes_maspy.p
 `potencia(W)` e `estado(atual)`, **prevê** a situação do atacante e envia `sinal(setor, urgência)` à Escolha. Ele nunca
 lê o atacante do ambiente. Há duas versões, com a mesma interface `perceber(...) -> [Sinal]`.
 
-**Trigger por contagem** ([`LogicaTrigger`](sma_fpga/logica.py#L156)). Segue a premissa da proposta: no pior caso, a
+**Trigger por contagem** ([`LogicaTrigger`](sma_fpga/logica.py#L166)). Segue a premissa da proposta: no pior caso, a
 exposição de um setor é o número de cifragens desde a última troca dele. O Trigger conta as leituras de potência (uma
-por cifragem) e zera a contagem quando percebe que o módulo do setor mudou ([`perceber`](sma_fpga/logica.py#L177)). A
-urgência ([linha 189](sma_fpga/logica.py#L189)) é:
+por cifragem) e zera a contagem quando percebe que o módulo do setor mudou ([`perceber`](sma_fpga/logica.py#L187)). A
+urgência ([linha 199](sma_fpga/logica.py#L199)) é:
 
 ```
 urgência = (exposição + antecipação) ÷ limite do módulo ativo
@@ -466,7 +482,7 @@ A **antecipação** existe porque uma troca começada agora só termina daqui a 
 situação no **fim** dessa troca. Ele envia um sinal quando a urgência cruza um nível (0,6, 0,8 ou 0,95), e só de novo
 quando cruza um nível mais alto.
 
-**Trigger "atacante sombra"** ([`LogicaTriggerSombra`](sma_fpga/logica.py#L212)). Roda, ele mesmo, o CPA do Jean
+**Trigger "atacante sombra"** ([`LogicaTriggerSombra`](sma_fpga/logica.py#L222)). Roda, ele mesmo, o CPA do Jean
 **com a chave conhecida** sobre as leituras de potência que percebeu. A suposição é que o chip mede o próprio consumo
 com um sensor interno. A partir disso, ele prevê quanto falta para o atacante:
 - **Nível 1:** [`SombraCPA`](sma_fpga/atacante.py#L131), dentro de [`PrevisorCPA`](sma_fpga/atacante.py#L156). Usa o
@@ -476,10 +492,10 @@ com um sensor interno. A partir disso, ele prevê quanto falta para o atacante:
   amostragem ([linha 200 de `ambiente_limite.py`](sma_fpga/ambiente_limite.py#L200)) e faz a mesma conta.
 
 A urgência de um setor é o maior progresso entre as hipóteses daquele setor
-([`hipoteses_por_papel`](sma_fpga/logica.py#L200)).
+([`hipoteses_por_papel`](sma_fpga/logica.py#L210)).
 
 Como a sombra não zera nada numa troca, ela vê o efeito "pausa": depois da troca, a evidência antiga só para de
-crescer. Por isso há uma **histerese** ([linhas 261 a 266](sma_fpga/logica.py#L261)): depois de uma troca, o setor
+crescer. Por isso há uma **histerese** ([linhas 271 a 276](sma_fpga/logica.py#L271)): depois de uma troca, o setor
 só volta a sinalizar se a urgência subir 0,05 acima da que tinha na troca.
 
 Um detalhe corrigido: as amostras chegam com os módulos **em que as cifragens foram feitas**, porque no passo em que
@@ -487,10 +503,10 @@ uma troca termina, `estado(atual)` já é o módulo novo ([`PrevisorCPA.observar
 
 ### 6.3 Agente de Escolha: qual setor e em que ordem
 
-[`LogicaEscolha`](sma_fpga/logica.py#L273) é um agente baseado em utilidade. Ele guarda a proposta mais recente de
-cada Setor ([`receber_proposta`](sma_fpga/logica.py#L291)) e os sinais pendentes
-([`receber_sinal`](sma_fpga/logica.py#L294)), e mantém o orçamento. A cada passo, em
-[`decidir`](sma_fpga/logica.py#L300):
+[`LogicaEscolha`](sma_fpga/logica.py#L283) é um agente baseado em utilidade. Ele guarda a proposta mais recente de
+cada Setor ([`receber_proposta`](sma_fpga/logica.py#L301)) e os sinais pendentes
+([`receber_sinal`](sma_fpga/logica.py#L304)), e mantém o orçamento. A cada passo, em
+[`decidir`](sma_fpga/logica.py#L310):
 - se a ICAP está ocupada, **adia** (conta em `adiamentos`);
 - ordena os setores pendentes pela urgência, da maior para a menor (desempate: a proposta mais antiga, depois o
   índice);
@@ -499,7 +515,7 @@ cada Setor ([`receber_proposta`](sma_fpga/logica.py#L291)) e os sinais pendentes
 - descarta o pedido se o custo passa do orçamento;
 - executa a primeira troca válida.
 
-Se o ambiente recusar a troca, [`estornar`](sma_fpga/logica.py#L327) devolve o custo e a pendência.
+Se o ambiente recusar a troca, [`estornar`](sma_fpga/logica.py#L337) devolve o custo e a pendência.
 
 ### 6.4 O protocolo de 5 passos
 
@@ -560,8 +576,11 @@ sementes × muitos cenários). [`rodar_sma`](sma_fpga/motor.py#L66) segue as mes
 Trigger, depois Escolha. O motor também tem:
 - [`criar_simulador`](sma_fpga/motor.py#L28): escolhe o modelo de contagem, o nível 1 ou o nível 2;
 - [`criar_trigger`](sma_fpga/motor.py#L49): monta o Trigger de contagem ou o sombra, com o previsor do nível;
-- [`rodar_politica`](sma_fpga/motor.py#L159): roda as linhas de base;
-- [`rodar_central_justo`](sma_fpga/motor.py#L131): roda o central justo.
+- [`rodar_politica`](sma_fpga/motor.py#L167): roda as linhas de base;
+- [`rodar_central_justo`](sma_fpga/motor.py#L139): roda o central justo.
+
+Só o motor puro tem o atraso de disparo (`atraso_sinal`, [linha 98](sma_fpga/motor.py#L98)): o sinal do Trigger fica
+numa fila e chega à Escolha alguns passos depois. Com atraso 0 (a regra do SMA), nada muda.
 
 O teste [`test_equivalencia_maspy.py`](tests/test_equivalencia_maspy.py) roda o MASPY e o motor puro nos mesmos casos
 (modelo antigo, nível 1 e nível 2). Ele confere que as decisões, as mensagens e as métricas são iguais. É isso que
@@ -594,9 +613,11 @@ troca. A interface é `iniciar(sim)` e `decidir(sim, percepcao) -> [(setor, mód
 | `central_informado` | [`CentralInformado`](sma_fpga/politicas.py#L209) | controlador central com **informação completa** (referência ideal) |
 | `central_justo_*` | [`CentralJusto`](sma_fpga/central_justo.py#L96) | controlador central com a **mesma informação do SMA** |
 
-Usadas só no modelo antigo ([`linhas_de_base`](sma_fpga/politicas.py#L265)):
+Usadas no modelo antigo ([`linhas_de_base`](sma_fpga/politicas.py#L265)):
 - [`Aleatoria`](sma_fpga/politicas.py#L61);
-- [`DeteccaoRespostaFixa`](sma_fpga/politicas.py#L136): um detector de ataque com a resposta sempre igual;
+- [`DeteccaoRespostaFixa`](sma_fpga/politicas.py#L136): um detector de ataque com a resposta sempre igual. Também é a
+  linha de base "detecção" das rodadas longas ([seção 9.1](#91-rodadas-longas-com-cpa-real-ferramentas)), com
+  detecção correta em 90% e alarme falso em 1% dos passos (suposição);
 - [`ControladorCentral`](sma_fpga/politicas.py#L165): o central do modelo de contagem.
 
 ### 8.1 Central informado
@@ -616,7 +637,7 @@ central justo.
 [`sma_fpga/central_justo.py`](sma_fpga/central_justo.py) existe para separar, na QP3, o efeito de **organizar** a
 decisão (distribuída ou centralizada) do efeito da **informação**.
 
-O central justo é montado com as mesmas peças que o SMA monta ([`montar_central_justo`](sma_fpga/motor.py#L119)): o
+O central justo é montado com as mesmas peças que o SMA monta ([`montar_central_justo`](sma_fpga/motor.py#L127)): o
 Trigger da variante, os Setores com o catálogo por módulo e os mesmos parâmetros. Durante a execução, ele recebe só a
 `Percepcao` ([`decidir`](sma_fpga/central_justo.py#L148)), e há teste de que ele não alcança o simulador. Supõe a
 ameaça sempre ativa, como os Triggers.
@@ -639,19 +660,19 @@ As mensagens contam 1 relato por setor por passo, que é a mesma suposição do 
 
 [`sma_fpga/niveis.py`](sma_fpga/niveis.py) é o executor da avaliação principal. Cada **bloco** é uma grade de
 cenários × políticas × sementes (30 por padrão), rodada pelo motor puro
-([`rodar_bloco`](sma_fpga/niveis.py#L309)). O resultado de cada execução vira uma linha de CSV com as colunas de
-[`COLUNAS`](sma_fpga/niveis.py#L323), e o resumo vai para `resultados/niveis/<dados>/resumo.md`.
+([`rodar_bloco`](sma_fpga/niveis.py#L310)). O resultado de cada execução vira uma linha de CSV com as colunas de
+[`COLUNAS`](sma_fpga/niveis.py#L324), e o resumo vai para `resultados/niveis/<dados>/resumo.md`.
 
 | Bloco | Função | O que mede |
 |---|---|---|
-| `n1` | [`bloco_n1`](sma_fpga/niveis.py#L380) | QP1 no nível 1 (CPA real, até 4.950 cifragens), os dois atacantes |
-| `validacao` | [`bloco_validacao`](sma_fpga/niveis.py#L386) | o nível 2 nos mesmos cenários curtos do nível 1, para validar o modelo-limite ([`validacao_md`](sma_fpga/niveis.py#L793)) |
-| `qp2` | [`bloco_qp2`](sma_fpga/niveis.py#L408) | catálogos com 1, 2 e 3 módulos por setor ([`subconjuntos_qp2`](sma_fpga/niveis.py#L393)), níveis 1 e 2 |
-| `n2` | [`bloco_n2`](sma_fpga/niveis.py#L420) | QP1 no nível 2 (100.000 cifragens), ameaça contínua e intermitente |
-| `troca` | [`bloco_troca`](sma_fpga/niveis.py#L486) | QP1 em função da duração da troca, de 50 a 850 cifragens ([`T_RECONF_MS`](sma_fpga/niveis.py#L470)) |
-| `qp3` | [`bloco_qp3`](sma_fpga/niveis.py#L427) | SMA × centrais com N = 2, 4 e 8 |
-| `pesos` | [`bloco_pesos`](sma_fpga/niveis.py#L442) | sensibilidade ao peso da corrente (w3 = 0,5, 0,1 e 0) |
-| `verif` | [`bloco_verif`](sma_fpga/niveis.py#L456) | sensibilidade ao tempo de verificar a etiqueta (0, 10 e 40 ms) |
+| `n1` | [`bloco_n1`](sma_fpga/niveis.py#L381) | QP1 no nível 1 (CPA real, até 4.950 cifragens), os dois atacantes |
+| `validacao` | [`bloco_validacao`](sma_fpga/niveis.py#L387) | o nível 2 nos mesmos cenários curtos do nível 1, para validar o modelo-limite ([`validacao_md`](sma_fpga/niveis.py#L794)) |
+| `qp2` | [`bloco_qp2`](sma_fpga/niveis.py#L409) | catálogos com 1, 2 e 3 módulos por setor ([`subconjuntos_qp2`](sma_fpga/niveis.py#L394)), níveis 1 e 2 |
+| `n2` | [`bloco_n2`](sma_fpga/niveis.py#L421) | QP1 no nível 2 (100.000 cifragens), ameaça contínua e intermitente |
+| `troca` | [`bloco_troca`](sma_fpga/niveis.py#L487) | QP1 em função da duração da troca, de 50 a 850 cifragens ([`T_RECONF_MS`](sma_fpga/niveis.py#L471)) |
+| `qp3` | [`bloco_qp3`](sma_fpga/niveis.py#L428) | SMA × centrais com N = 2, 4 e 8 |
+| `pesos` | [`bloco_pesos`](sma_fpga/niveis.py#L443) | sensibilidade ao peso da corrente (w3 = 0,5, 0,1 e 0) |
+| `verif` | [`bloco_verif`](sma_fpga/niveis.py#L457) | sensibilidade ao tempo de verificar a etiqueta (0, 10 e 40 ms) |
 
 **Métrica principal:** cifragens até o atacante ter a chave inteira. Ela é **censurada** no fim do horizonte: 4.950 ou
 100.000 significam que o atacante não teve a chave até o fim. Por cenário, o resumo traz:
@@ -661,25 +682,25 @@ cenários × políticas × sementes (30 por padrão), rodada pelo motor puro
 - a corrente média da configuração ativa;
 - as mensagens.
 
-Tudo isso é calculado em [`resumir`](sma_fpga/niveis.py#L341). A energia da própria reconfiguração não entra na
+Tudo isso é calculado em [`resumir`](sma_fpga/niveis.py#L342). A energia da própria reconfiguração não entra na
 corrente.
 
 **Parâmetros do SMA na avaliação:** [`parametros_sma`](sma_fpga/niveis.py#L251) usa a antecipação = duração da troca do
-cenário e o limite `q10`. As políticas comparadas estão em [`politicas_nivel`](sma_fpga/niveis.py#L258).
+cenário e o limite `q10`. As políticas comparadas estão em [`politicas_nivel`](sma_fpga/niveis.py#L259).
 
-**Critério "compensa / perde / troca / igual"** ([`classificar`](sma_fpga/niveis.py#L522) e
-[`classe`](sma_fpga/niveis.py#L541)). Cada Trigger do SMA é comparado com uma política P:
+**Critério "compensa / perde / troca / igual"** ([`classificar`](sma_fpga/niveis.py#L523) e
+[`classe`](sma_fpga/niveis.py#L542)). Cada Trigger do SMA é comparado com uma política P:
 - **compensa**: o SMA protege pelo menos tanto quanto P (mediana maior ou igual e fração de comprometidos menor ou
   igual) e gasta menos corrente;
 - **perde**: P protege pelo menos tanto e gasta igual ou menos;
 - **troca**: um protege mais e gasta mais;
 - **misto**: a proteção não se ordena;
 - **igual**: só contra os centrais, quando as trocas foram exatamente as mesmas em todas as sementes. A comparação é
-  pela impressão digital da sequência de trocas, em [`sha_decisoes`](sma_fpga/niveis.py#L303).
+  pela impressão digital da sequência de trocas, em [`sha_decisoes`](sma_fpga/niveis.py#L304).
 
 Faixas q25–q75 que se sobrepõem contam como empate de mediana, e o resumo marca quando isso decidiu a classe.
 
-**Opções de linha de comando** ([`main`](sma_fpga/niveis.py#L815)):
+**Opções de linha de comando** ([`main`](sma_fpga/niveis.py#L816)):
 - `--calibrar`;
 - `--dados 2025|2026`;
 - `--sementes`;
@@ -694,6 +715,22 @@ O `resumo.md` é reescrito só com os blocos que rodaram. Para ter o resumo comp
 ([`cenarios`](sma_fpga/experimentos.py#L50), [`executar`](sma_fpga/experimentos.py#L102)). Gera
 `resultados/experimentos/`, com média e intervalo de confiança e gráficos. É histórico: os resultados do projeto são os
 de `niveis.py`.
+
+### 9.1 Rodadas longas com CPA real (`ferramentas/`)
+
+O nível 1 do `niveis.py` para em 4.950 cifragens porque o banco do repositório tem 4.999 traços por combinação. Os
+scripts de [`ferramentas/`](ferramentas) rodam o **mesmo** simulador, atacante e agentes sobre o banco longo
+([seção 3.3](#33-o-fluxo-no-vivado), passo 5), com até 99.950 cifragens e 30 ordens de traços. Os resultados e os
+cuidados de leitura estão no [README](README.md#rodadas-longas-com-cpa-real-100-mil-cifragens).
+
+Políticas que o `sma_longo_baselines.py` aceita em `--politicas`, além das do `niveis.py`:
+- `deteccao`: o detector com resposta fixa;
+- `sma_contagem@0.3`: outro limiar do Trigger;
+- `sma_contagem+4`: o sinal chega 4 passos depois (atraso de disparo);
+- `sma_contagem_sem_reserva`: a regra do Setor anterior à reserva de diversidade.
+
+Memória: cada processo carrega o banco de cada combinação do catálogo (≈ 1,5 GB por combinação). Ajuste
+`--trabalhadores` à RAM da máquina.
 
 ---
 
@@ -744,6 +781,9 @@ de `niveis.py`.
 | [`hw/vivado/impl_combo.tcl`](hw/vivado/impl_combo.tcl) | implementação de uma combinação |
 | [`hw/vivado/run_combo.sh`](hw/vivado/run_combo.sh) | fluxo completo de uma combinação (implementação, simulação temporizada, conferência, potência, cópia) |
 | [`hw/vivado/run_all.sh`](hw/vivado/run_all.sh) | as 9 combinações em paralelo |
+| [`hw/vivado/run_longo.sh`](hw/vivado/run_longo.sh) | rodada longa em pedaços de 20.000 textos, retomável |
+| [`hw/vivado/xsim_pedaco.tcl`](hw/vivado/xsim_pedaco.tcl) | simulação temporizada de um pedaço de dentro do Vivado, com novas tentativas se o Windows bloquear |
+| [`hw/vivado/xsim_pedaco_batch.tcl`](hw/vivado/xsim_pedaco_batch.tcl) | o mesmo em modo batch, usado pelo `run_combo.sh` com `XSIM_VIVADO=1` |
 | [`hw/vivado/combos.conf`](hw/vivado/combos.conf) | lista das 9 combinações |
 | [`hw/vivado/power_windows_sel.tcl`](hw/vivado/power_windows_sel.tcl) | potência por janela, a partir dos SAIF (cópia do script do Jean) |
 | [`hw/vivado/tb_timing.v`](hw/vivado/tb_timing.v) | testbench da simulação temporizada (netlist + SDF) |
@@ -777,6 +817,8 @@ números medidos não mudaram.
 |---|---|
 | [`niveis/2026/resumo.md`](resultados/niveis/2026/resumo.md) | **as tabelas principais**: QP1 (níveis 1 e 2), validação, QP2, duração da troca, QP3, pesos e verificação |
 | `niveis/2026/*.csv` | uma linha por execução (bloco, cenário, política, semente e métricas) |
+| [`niveis/2026/sma_a0a1b0_100k_ingenuo.csv`](resultados/niveis/2026/sma_a0a1b0_100k_ingenuo.csv), [`..._normalizador.csv`](resultados/niveis/2026/sma_a0a1b0_100k_normalizador.csv) | SMA × configurações fixas no catálogo {A0, A1} × {B0}, até 99.950 cifragens (`ferramentas/sma_longo.py`) |
+| [`niveis/2026/catalogos_fracos_n1.csv`](resultados/niveis/2026/catalogos_fracos_n1.csv), [`..._normalizador.csv`](resultados/niveis/2026/catalogos_fracos_n1_normalizador.csv) | SMA × cada combinação fixa em 4 catálogos de módulos fracos, até 4.950 cifragens (`ferramentas/sma_catalogos_fracos.py`) |
 | [`niveis/2025/resumo.md`](resultados/niveis/2025/resumo.md) | a mesma avaliação com o circuito inteiro (catálogo {base, nobram}) |
 | [`catalogo_setores.md`](resultados/catalogo_setores.md) | tabelas do catálogo por setor e a matriz das combinações |
 | [`demo_exemplo.log`](resultados/demo_exemplo.log) | exemplo do log da demonstração |
@@ -792,17 +834,31 @@ números medidos não mudaram.
 | [`.gitignore`](.gitignore) | ignora caches, logs das execuções e artefatos do Vivado |
 | [`.gitattributes`](.gitattributes) | finais de linha LF para scripts e HDL (os scripts do Vivado rodam no Git Bash) |
 
+### 10.6 `ferramentas/`
+
+Todos rodam da raiz do repositório, com `python -m ferramentas.<nome>` (`--help` lista as opções).
+
+| Arquivo | Papel | Precisa do banco longo? |
+|---|---|---|
+| [`juntar_pedacos.py`](ferramentas/juntar_pedacos.py) | junta os pedaços da rodada longa do Vivado num banco por combinação e confere contra os 4.999 traços do repositório | precisa dos pedaços |
+| [`cpa_longo.py`](ferramentas/cpa_longo.py) | só o CPA, sem SMA: cifragens até a chave de cada combinação fixa | sim |
+| [`sma_longo.py`](ferramentas/sma_longo.py) | SMA (contagem e sombra) × configurações fixas, em 5 durações de troca | sim |
+| [`sma_longo_baselines.py`](ferramentas/sma_longo_baselines.py) | "trocar sempre", "detecção" e variações do SMA (ameaça intermitente, limiar, atraso de disparo), com latência, uso da ICAP e mensagens | sim |
+| [`resumo_custos.py`](ferramentas/resumo_custos.py) | resume os CSV do script anterior | não (só os CSV) |
+| [`sma_catalogos_fracos.py`](ferramentas/sma_catalogos_fracos.py) | SMA × cada combinação fixa em catálogos de módulos fracos | não (usa `dados/`) |
+| [`qp3_custos.py`](ferramentas/qp3_custos.py) | repete os cenários da QP3 gravando latência, espera e contenção da ICAP e mensagens; `--conferir` compara com `qp3.csv` | não (nível 2) |
+
 ---
 
 ## 11. Os testes
 
-São 95 testes, rodados com `python -m pytest`, em 1,5 a 3 minutos. Eles incluem 6 execuções do MASPY.
+São 97 testes, rodados com `python -m pytest`, em 1,5 a 3 minutos. Eles incluem 6 execuções do MASPY.
 
 | Arquivo | O que garante |
 |---|---|
 | [`test_simulador.py`](tests/test_simulador.py) | o ambiente: duração da troca em passos, uma troca por vez na ICAP, orçamento nunca negativo, setor roda o módulo antigo durante a troca, ameaça intermitente, violações, trocas desnecessárias, determinismo |
-| [`test_logica.py`](tests/test_logica.py) | os agentes: o Setor só propõe quando o módulo muda, a fórmula da utilidade, a antecipação na proteção útil (o módulo que chega vencido não é proposto), o frescor; o Trigger conta e zera, sinaliza por nível; a Escolha atende a maior urgência, adia com a ICAP ocupada, respeita o orçamento, descarta sinais obsoletos, estorna |
-| [`test_motor_politicas.py`](tests/test_motor_politicas.py) | o SMA de ponta a ponta no motor puro e cada linha de base |
+| [`test_logica.py`](tests/test_logica.py) | os agentes: o Setor só propõe quando o módulo muda, a fórmula da utilidade, a antecipação na proteção útil (o módulo que chega vencido só é proposto pela reserva de diversidade, quando não há outro), o frescor; o Trigger conta e zera, sinaliza por nível; a Escolha atende a maior urgência, adia com a ICAP ocupada, respeita o orçamento, descarta sinais obsoletos, estorna |
+| [`test_motor_politicas.py`](tests/test_motor_politicas.py) | o SMA de ponta a ponta no motor puro, o atraso de disparo e cada linha de base |
 | [`test_equivalencia_maspy.py`](tests/test_equivalencia_maspy.py) | o MASPY e o motor puro tomam as mesmas decisões, com as mesmas mensagens e métricas |
 | [`test_niveis.py`](tests/test_niveis.py) | o atacante com um trecho é igual ao CPA do Jean; o normalizador ignora o degrau e o ingênuo não; o nível 1 não reaproveita traços; a sombra rotula as cifragens pelo módulo em que foram feitas; o juiz reproduz a mediana do CPA real; os quantis contam as ordens censuradas; réplicas; autenticação recusa módulo forjado; as durações de troca dão 1, 2, 4, 8 e 17 passos; o critério compensa, perde ou troca |
 | [`test_central_justo.py`](tests/test_central_justo.py) | o central justo não alcança o simulador, decide só pela percepção, troca o único setor acima do limiar, não troca sem urgência, antecipa só quando outro setor passaria do limite, é determinístico; a classe "igual" |
@@ -826,6 +882,11 @@ repositório:
 | `python -m sma_fpga.catalogo_setores` | refaz o catálogo por setor dos `power.csv` | ≈ 3 min |
 | `python -m sma_fpga.niveis` | a avaliação inteira com 30 sementes | ≈ 1 h |
 | fluxo do Vivado em `hw/` | refaz os `power.csv` das 9 combinações | ≈ 4,5 h, 3 em paralelo |
+| `python -m ferramentas.sma_catalogos_fracos --saida <csv>` | SMA × fixas nos catálogos de módulos fracos | ≈ 3 min |
+| `bash hw/vivado/run_longo.sh "a0b0 a1b0"` e `python -m ferramentas.juntar_pedacos --destino <pasta> a0b0 a1b0` | refaz o banco longo de duas combinações | ≈ 9 a 10 h |
+| `python -m ferramentas.sma_longo --banco <pasta> --catalogo "A0,A1;B0" --saida <csv>` | SMA × fixos até 99.950 cifragens (repita com `--atacante normalizador`) | minutos |
+
+Os comandos com `--saida` pedem um arquivo: sem ele, o `sma_catalogos_fracos` grava por cima do CSV do repositório.
 
 Tudo é determinístico por semente: rodar de novo dá os mesmos números.
 
@@ -836,7 +897,7 @@ Tudo é determinístico por semente: rodar de novo dá os mesmos números.
 - **Os setores são acoplados, mas os limites são por módulo.** O Vivado só põe a S-box em BRAM quando o registrador
   do Jean (B0) a alimenta direto ([`hw/README.md`](hw/README.md)). Por isso, o limite de 600 da A0 é o da combinação
   `a0b0`. Com a B1 ativa, a A0 quase não vaza pelas hipóteses `sbox_*`, mas o Trigger contagem continua contando o
-  setor A contra 600 ([`LogicaTrigger.perceber`](sma_fpga/logica.py#L189)). Corrigir exigiria que cada setor soubesse
+  setor A contra 600 ([`LogicaTrigger.perceber`](sma_fpga/logica.py#L199)). Corrigir exigiria que cada setor soubesse
   o módulo do outro.
 - **A sombra prevê pelo rho médio**, que erra quando o vazamento está num byte fraco ou quando os palpites errados
   correlacionam tanto quanto o certo. Isso acontece na B1 ([`calibracao.py`](sma_fpga/calibracao.py)).
@@ -863,7 +924,7 @@ Tudo é determinístico por semente: rodar de novo dá os mesmos números.
 | CPA | análise de potência por correlação: correlaciona hipótese e consumo para cada palpite de byte | [`AtacanteCPA`](sma_fpga/atacante.py#L33) |
 | rho | correlação do palpite certo; quanto maior, mais o circuito vaza | [`estatisticas_configs`](sma_fpga/tracos.py#L101) |
 | rho_ef | o rho efetivo, calibrado para o juiz do nível 2 | [`com_rho_ef`](sma_fpga/calibracao.py#L69) |
-| TTD90, q10 | traços até a chave com 90% de acerto (grade do Jean); quantil de 10% no CPA real | [`_limite`](sma_fpga/logica.py#L74) |
+| TTD90, q10 | traços até a chave com 90% de acerto (grade do Jean); quantil de 10% no CPA real | [`_limite`](sma_fpga/logica.py#L81) |
 | limite de traços | quantas cifragens um módulo aguenta antes de a chave cair | [`Modulo.limite_q10`](sma_fpga/catalogo.py#L50) |
 | setor | parte do AES que pode ser trocada sozinha (A: S-boxes; B: registrador + AddRoundKey) | [`CATALOGOS_SETORES`](sma_fpga/catalogo.py#L18) |
 | módulo | versão de um setor com a mesma função e estrutura diferente | [`Modulo`](sma_fpga/catalogo.py#L22) |
@@ -872,8 +933,9 @@ Tudo é determinístico por semente: rodar de novo dá os mesmos números.
 | DPR / DFX | reconfiguração parcial dinâmica; DFX é o nome da AMD | — |
 | ICAP | porta interna de configuração; uma troca por vez | `Simulador.icap` ([`_passo_icap`](sma_fpga/simulador.py#L188)) |
 | antecipação | cifragens que uma troca leva; os Triggers preveem o fim da troca | [`ParametrosSMA.antecipacao`](sma_fpga/logica.py#L35) |
-| urgência | a previsão do Trigger: 1 = o atacante alcançaria o limite no fim da troca | [`Sinal`](sma_fpga/logica.py#L54) |
-| proteção útil | o que um módulo protege depois de entrar: limite − antecipação | [`protecao_util`](sma_fpga/logica.py#L121) |
+| urgência | a previsão do Trigger: 1 = o atacante alcançaria o limite no fim da troca | [`Sinal`](sma_fpga/logica.py#L61) |
+| proteção útil | o que um módulo protege depois de entrar: limite − antecipação | [`protecao_util`](sma_fpga/logica.py#L128) |
+| reserva de diversidade | quando nenhum módulo protege além da troca, o Setor ainda propõe um com traços diferentes | [`perceber_modulo`](sma_fpga/logica.py#L155) |
 | ameaça contínua / intermitente | o atacante registra sempre, ou só em períodos sorteados | [`_passo_ameaca`](sma_fpga/simulador.py#L177) |
 | atacante ingênuo / normalizador | CPA com média geral, ou com a média de cada trecho subtraída | [`AtacanteCPA`](sma_fpga/atacante.py#L33) |
 | juiz | o atacante do ambiente, que diz quando a chave caiu | nível 1: [`SimuladorCPA`](sma_fpga/ambiente_cpa.py#L24); nível 2: [`SimuladorLimite`](sma_fpga/ambiente_limite.py#L130) |

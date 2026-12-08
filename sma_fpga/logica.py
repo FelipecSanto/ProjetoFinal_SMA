@@ -34,6 +34,13 @@ class ParametrosSMA:
     fonte_limite: str = "ttd90"
     antecipacao: int = 0     # Trigger: cifragens que uma troca leva (d × B); prevê a exposição no FIM da troca.
                              # 0 = como no PI §6 original; nos níveis 1 e 2 usa-se d × B (os dois Triggers iguais).
+    reserva_diversidade: bool = True    # Setor (regra do SMA desde 06/12/2026): se NENHUM módulo protege além da troca
+                             # (limite ≤ antecipação), ainda propõe o de melhor utilidade entre os que têm traços
+                             # diversos, e o SMA continua alternando módulos (protege contra o atacante ingênuo, que
+                             # mistura traços de configurações diferentes). False = regra original: não propõe nada
+                             # e o SMA vira o módulo fixo (só muda algo quando a troca leva ≥ o menor limite do catálogo).
+    atraso_sinal: int = 0    # sensibilidade (atraso de disparo): passos entre o Trigger sinalizar e a Escolha receber o
+                             # sinal (0 = sem atraso, a regra do SMA). Só o motor usa: nenhuma decisão muda com 0.
 
     def __post_init__(self):
         self.niveis = tuple(sorted(set((self.limiar,) + tuple(n for n in self.niveis if n > self.limiar))))
@@ -145,6 +152,9 @@ class LogicaSetor:
         self.ativo = modulo_atual
         # candidatos: os outros módulos que protegem além da própria troca (limite > antecipação)
         candidatos = [m for m in self.catalogo if m != modulo_atual and self.protecao_util(m) > 0.0]
+        if not candidatos and self.params.reserva_diversidade:
+            # reserva: nenhum protege além da troca; fica a diversidade (os traços do ativo não servem para m)
+            candidatos = [m for m in self.catalogo if m != modulo_atual and 1.0 - self.apr.fator(self.ativo, m) > 0.0]
         if not candidatos:
             return None
         # empate: ordem do catálogo (determinístico)

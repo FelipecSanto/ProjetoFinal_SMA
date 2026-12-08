@@ -40,7 +40,7 @@ python -m venv .venv
 Todos os comandos a partir da raiz do repositório, com o Python do `.venv`:
 
 ```bash
-python -m pytest                                   # 95 testes (≈ 1,5 a 3 min; inclui 6 execuções MASPY)
+python -m pytest                                   # 97 testes (≈ 1,5 a 3 min; inclui 6 execuções MASPY)
 python -m sma_fpga.demo                            # demonstração em MASPY: nível 1, CPA real, setores A e B
 python -m sma_fpga.demo --trigger contagem --atacante ingenuo
 python -m sma_fpga.demo --nivel 2 --setores 4 --passos 400 --ameaca intermitente
@@ -84,6 +84,7 @@ Saídas: `resultados/niveis/2026/resumo.md` (QP1, QP2, QP3, validação, duraç�
 | `sma_fpga/niveis.py` | avaliação em dois níveis: calibração, QP1, validação, QP2, QP3, duração da troca |
 | `sma_fpga/experimentos.py`, `premissa_invalidacao.py` | modelo antigo de contagem e o teste da premissa (histórico) |
 | `sma_fpga/demo.py` | demonstração em MASPY |
+| `ferramentas/` | rodadas longas com CPA real (até 99.950 cifragens), "trocar sempre" e detecção, custos e sensibilidade ([abaixo](#rodadas-longas-com-cpa-real-100-mil-cifragens)) |
 | `dados/vivado_2026_2/`, `dados/vivado_2025_2/` | `power.csv`, `pts.hex` e relatórios de área, tempo e potência |
 
 ### Decisão técnica: MASPY e reprodutibilidade
@@ -173,6 +174,14 @@ exposição + a chega ao limite, então um módulo protege só limite − a cifr
 ele chega vencido (o Trigger pede outra troca no mesmo passo) e o Setor nem o considera candidato. Caso real:
 a A1 tem q10 = 300 e a troca leva 400 cifragens. Com a = 0 é a fórmula antiga.
 
+**Reserva de diversidade** (regra desde 06/12/2026): se **nenhum** outro módulo do setor protege além da troca, o
+Setor ainda propõe o de melhor utilidade entre os que têm traços diferentes, em vez de não propor nada. No catálogo
+{A0, A1} × {B0} com troca de 400 cifragens, isso leva o SMA de 750 para 15.300 cifragens contra o atacante ingênuo.
+**Efeito colateral:** a Escolha não distingue essa proposta de uma útil, e ela pode ocupar a ICAP na frente da troca
+útil do outro setor. Em {A0, A1} × {B0, B1}, contra o normalizador e com troca de 400, o atacante passa a ter a chave
+até 4.950 cifragens em 30 de 30 ordens (11 de 30 sem a reserva), porque a primeira troca para a B1 sai 800 cifragens
+mais tarde. `reserva_diversidade=False` reproduz a regra anterior.
+
 O custo de operação é a corrente média relativa à base com o módulo ativo, não a área: com DFX, a região de
 cada setor tem o tamanho do maior módulo, qualquer que seja o ativo (ver [hw/README.md](hw/README.md)).
 
@@ -232,7 +241,9 @@ bitstream parcial do AES) e a chave é de teste.
 | Hipótese que nunca quebra em 30 ordens | maior vazamento compatível com 0/30 | **suposição** (pessimista para o defensor) |
 | Critério de diversidade | correlação ≤ 0,80 nas duas janelas com cada módulo já aceito do setor | **escolha deste trabalho** |
 | Pesos da utilidade, limiar, níveis, frescor | w = 1 / 0,1 / 0,5; 0,6 (0,6 / 0,8 / 0,95); 1 − 0,5^idade | **suposição** |
-| Proteção útil de um módulo (utilidade do Setor) | (limite − antecipação) ÷ (maior limite − antecipação); módulo com limite ≤ antecipação não é candidato | **escolha deste trabalho** |
+| Proteção útil de um módulo (utilidade do Setor) | (limite − antecipação) ÷ (maior limite − antecipação); módulo com limite ≤ antecipação só é candidato pela reserva de diversidade | **escolha deste trabalho** |
+| Traços longos de a0b0, a1b0, a0b1 e a2b1 | 99.995 por combinação, fora do repositório | **medido em simulação**, Vivado 2026.2 |
+| Detector da linha de base "detecção" | acerta 90% e dá alarme falso em 1% dos passos | **suposição** |
 
 ## Linhas de base e controladores centrais
 
@@ -283,11 +294,14 @@ longo do cenário (a energia de cada reconfiguração não entra).
   `niveis.classificar`): em relação ao fixo barato, o SMA compensa na corrente só contra o atacante ingênuo,
   quando a troca leva até 250 cifragens (nos dois Triggers, níveis 1 e 2); contra o normalizador, em nenhuma das
   durações testadas. Até 250 cifragens a A1 ainda é candidata e o SMA alterna módulos baratos (bom contra o
-  ingênuo, ruim contra o normalizador, com centenas de trocas); de 650 em diante, a primeira troca termina depois
-  de a configuração inicial (A0 + B0) quebrar.
+  ingênuo, ruim contra o normalizador, com centenas de trocas); de 500 em diante, em parte das ordens a chave sai
+  antes de a proteção entrar (contra o ingênuo, contagem, nível 1: 2, 14 e 25 de 30 ordens com 500, 650 e 850
+  cifragens), e nas demais o SMA segura até o fim.
 - A sombra troca metade das vezes que a contagem, com menos trocas desnecessárias, e cai antes.
-- QP2: passar no critério de diversidade não basta (a A1 é diferente, mas não protege além da própria troca);
-  a B2, fora do critério, nunca é escolhida; com setores acoplados, a sombra pode pedir troca do setor errado.
+- QP2: passar no critério de diversidade não basta para proteger: a A1 é diferente da A0, mas não protege além
+  da própria troca de 400. Alternada com a A0 pela reserva, em {A0, A1} × {B0} ela adia a quebra contra o ingênuo
+  (contagem, nível 2: 825 → 18.400 cifragens) e muito pouco contra o normalizador (825 → 1.300). A B2, fora do
+  critério, nunca é escolhida pelo SMA; com setores acoplados, a sombra pode pedir troca do setor errado.
 - QP3, separando organização e informação:
   - **Organização (SMA × central justo, a mesma informação):** com N = 2, centralizar não muda a proteção (a
     sombra decide igual ao SMA em todas as sementes contra o normalizador; nos outros casos, faixas sobrepostas e
@@ -304,6 +318,56 @@ longo do cenário (a energia de cada reconfiguração não entra).
   pouco.
 - Validação do nível 2: diferença média das medianas de 3% (2026) e 7% (2025); contra o normalizador, o nível
   2 é pessimista para os Triggers (sombra: 77% comprometidos × 20% no CPA real).
+
+## Rodadas longas com CPA real (100 mil cifragens)
+
+O nível 1 do `niveis.py` para em 4.950 cifragens. Para ir além sem o modelo-limite, as combinações a0b0, a1b0, a0b1 e
+a2b1 foram simuladas no Vivado até 99.995 traços cada. O atacante, os agentes e os parâmetros são os do nível 1, com
+30 ordens de traços e ameaça contínua. "SMA" aqui é o Trigger contagem; mediana de cifragens até a chave.
+
+**Módulos fracos, {A0, A1} × {B0}** (só o setor A troca; as duas configurações fixas quebram). Todas as células
+quebraram em 30 de 30 ordens. Dados: `resultados/niveis/2026/sma_a0a1b0_100k_*.csv`.
+
+| | A0+B0 fixo | A1+B0 fixo | SMA, troca de 50 a 200 | SMA, troca de 400 | SMA, troca de 850 |
+|---|---|---|---|---|---|
+| Atacante ingênuo | 750 | 425 | 15.475 | 15.300 | 750 |
+| Atacante normalizador | 750 | 425 | 1.550 | 1.375 | 750 |
+| Corrente (ingênuo / normalizador) | 55 mA | 73 mA | 61 / 60 mA | 64 / 62 mA | 56 mA |
+
+O SMA adia a quebra, não a impede. Boa parte do ganho contra o ingênuo vem de ele não descontar a diferença de
+corrente média entre A0 e A1; o número conservador é o do normalizador (2,1 e 3,6 vezes os fixos).
+
+**Módulos mais resistentes, {A0, A2} × {B1}** (o CSV desta rodada não está no repositório; refaça com
+`ferramentas/sma_longo.py`), nos dois atacantes:
+
+| | A0+B1 fixo | A2+B1 fixo | SMA, troca de 50 a 400 |
+|---|---|---|---|
+| Ordens quebradas | 30 de 30 (mediana 4.500) | 0 de 30 | 0 de 30 |
+| Corrente | 72 mA | 182 mA | 153 mA, 129 trocas |
+
+Isso **contradiz o nível 2** em dois pontos: o A2+B1 não quebrou em 99.950 cifragens (o juiz supõe o pior caso e
+estimava 7.950), e o A0+B1 fixo quebra (mediana 4.500), então a frase acima de que ele dá no horizonte longo a mesma
+proteção que o SMA não se sustenta neste catálogo. Falta recalibrar o nível 2, o que pede traços longos das outras
+combinações. Nada mostra que o A2+B1 nunca quebre: uma das hipóteses ainda avançava no fim.
+
+**Catálogos fracos em 4.950 cifragens** (`catalogos_fracos_n1*.csv`; {A0,A1}×{B0}, {A0,A1,A2}×{B0}, {A0,A1}×{B0,B1} e
+{A0,A1}×{B0,B2}): com troca de 50 a 200, o ingênuo não teve a chave contra o SMA em nenhum; o normalizador teve em
+todos (medianas de 950 a 2.075). Nessas durações, onde o catálogo tem um módulo forte (A2, B1), a melhor configuração
+fixa que o usa protege mais que o SMA contra o normalizador.
+
+**Como refazer** (a partir da raiz; `<pasta>` é onde fica o banco longo):
+
+```bash
+bash hw/vivado/run_longo.sh "a0b0 a1b0"                      # Vivado, horas; ver o cabeçalho do script
+python -m ferramentas.juntar_pedacos --destino <pasta> a0b0 a1b0
+python -m ferramentas.sma_longo --banco <pasta> --catalogo "A0,A1;B0" --saida <csv>   # e --atacante normalizador
+python -m ferramentas.sma_longo_baselines --banco <pasta> --saida <csv>     # "trocar sempre" e detecção
+python -m ferramentas.sma_catalogos_fracos --saida <csv>      # não precisa do banco longo
+python -m ferramentas.qp3_custos --saida <csv> --conferir     # latência, ICAP e mensagens (nível 2)
+```
+
+O `sma_longo_baselines.py` também faz a ameaça intermitente (`--ameaca intermitente`) e a sensibilidade ao limiar e ao
+atraso de disparo (`--politicas`, ver o [guia](GUIA_DO_CODIGO.md#91-rodadas-longas-com-cpa-real-ferramentas)).
 
 ## Limitações
 

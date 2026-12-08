@@ -39,6 +39,20 @@ def test_sma_mesma_semente_mesmo_resultado(cat):
     assert rodar_sma(cfg, catalogo=cat) == rodar_sma(cfg, catalogo=cat)
 
 
+def test_sma_atraso_de_sinal(cat):
+    """Sensibilidade ao atraso de disparo: 0 não muda nada; com atraso a decisão sai atrasada e a latência
+    sinal→troca (contada desde o passo em que o Trigger sinalizou) cresce pelo menos esse atraso."""
+    from sma_fpga.logica import ParametrosSMA
+    cfg = Config(n_setores=2, passos=300, semente=3, orcamento=1000)
+    base = rodar_sma(cfg, catalogo=cat)
+    zero = rodar_sma(cfg, ParametrosSMA(fonte_limite=cfg.fonte_limite, atraso_sinal=0), cat)
+    assert zero == base
+    atrasado = rodar_sma(cfg, ParametrosSMA(fonte_limite=cfg.fonte_limite, atraso_sinal=4), cat)
+    assert atrasado["decisoes"][0][0] == base["decisoes"][0][0] + 4          # a primeira decisão sai 4 passos depois
+    assert atrasado["metricas"]["latencia_sinal_troca_passos"] >= base["metricas"]["latencia_sinal_troca_passos"] + 4
+    assert atrasado["metricas"]["mensagens_sinal"] > 0
+
+
 def test_sma_continua_sem_trocas_desnecessarias(cat):
     r = rodar_sma(Config(n_setores=2, passos=600, orcamento=1000), catalogo=cat)
     assert r["metricas"]["trocas_desnecessarias"] == 0

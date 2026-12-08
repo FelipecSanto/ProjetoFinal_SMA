@@ -43,7 +43,7 @@ def test_setor_desconta_a_antecipacao_e_nao_propoe_modulo_que_chega_vencido(cat)
     from sma_fpga.catalogo import catalogos_setores
     A = catalogos_setores()[0]
     assert A == ("A0", "A1", "A2")
-    p = ParametrosSMA(fonte_limite="q10", antecipacao=400)
+    p = ParametrosSMA(fonte_limite="q10", antecipacao=400, reserva_diversidade=False)   # regra sem a reserva
     s = LogicaSetor(0, cat, A, p)
     s.perceber_modulo("A2")
     lim = {m: cat[m].limite_q10 for m in A}
@@ -59,10 +59,29 @@ def test_setor_desconta_a_antecipacao_e_nao_propoe_modulo_que_chega_vencido(cat)
     assert s0.protecao_util("A1") == pytest.approx(lim["A1"] / lim["A2"])
 
 
-def test_setor_sem_candidato_util_nao_propoe(cat):
-    p = ParametrosSMA(fonte_limite="q10", antecipacao=400)
+def test_setor_sem_candidato_util_nao_propoe_sem_a_reserva(cat):
+    p = ParametrosSMA(fonte_limite="q10", antecipacao=400, reserva_diversidade=False)
     s = LogicaSetor(0, cat, ("A2", "A1"), p)
     assert s.perceber_modulo("A2") is None          # a única alternativa (A1) chega vencida
+
+
+def test_setor_reserva_de_diversidade_propoe_o_modulo_vencido_so_se_nao_ha_outro(cat):
+    """A reserva de diversidade é a regra do SMA: se nenhum módulo protege além da troca o Setor ainda propõe um
+    diverso (o atacante ingênuo perde com a mistura de configurações); se há candidato útil, nada muda."""
+    from dataclasses import replace
+    from sma_fpga.catalogo import catalogos_setores
+    p1 = ParametrosSMA(fonte_limite="q10", antecipacao=400)
+    assert p1.reserva_diversidade is True                        # o padrão é a regra com a reserva
+    p0 = replace(p1, reserva_diversidade=False)
+    s0 = LogicaSetor(0, cat, ("A2", "A1"), p0)
+    s1 = LogicaSetor(0, cat, ("A2", "A1"), p1)
+    assert s0.perceber_modulo("A2") is None and s1.perceber_modulo("A2").novo == "A1"
+    # com candidato útil (A0 chega com proteção) as duas regras dão a mesma proposta
+    A = catalogos_setores()[0]
+    a0 = LogicaSetor(0, cat, A, p0)
+    a1 = LogicaSetor(0, cat, A, p1)
+    for ativo in ("A2", "A0", "A2", "A0"):
+        assert a0.perceber_modulo(ativo) == a1.perceber_modulo(ativo)
 
 
 def test_setor_prefere_quick_partindo_da_base(cat, params):

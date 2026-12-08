@@ -64,12 +64,12 @@ Diferença média das medianas: 3% (média de |log da razão| = 0.032); diferen�
 | {A0} × {B0} | normalizador | sma_sombra | 750 (650–850) | 100% | 0.0 | 0.0 | 54.7 |
 | {A0} × {B0} | normalizador | central_informado | 750 (650–850) | 100% | 0.0 | 0.0 | 54.7 |
 | {A0, A1} × {B0} | ingenuo | sempre | 4950 (4950–4950) | 0% | 11.0 | 11.0 | 63.2 |
-| {A0, A1} × {B0} | ingenuo | sma_contagem | 750 (650–850) | 100% | 0.0 | 0.0 | 54.7 |
-| {A0, A1} × {B0} | ingenuo | sma_sombra | 750 (650–850) | 100% | 0.0 | 0.0 | 54.7 |
+| {A0, A1} × {B0} | ingenuo | sma_contagem | 4950 (4950–4950) | 0% | 13.0 | 12.0 | 63.7 |
+| {A0, A1} × {B0} | ingenuo | sma_sombra | 4400 (3950–4950) | 63% | 2.9 | 1.7 | 66.7 |
 | {A0, A1} × {B0} | ingenuo | central_informado | 4950 (4950–4950) | 0% | 5.0 | 4.0 | 57.7 |
 | {A0, A1} × {B0} | normalizador | sempre | 900 (850–1338) | 100% | 2.6 | 1.0 | 62.8 |
-| {A0, A1} × {B0} | normalizador | sma_contagem | 750 (650–850) | 100% | 0.0 | 0.0 | 54.7 |
-| {A0, A1} × {B0} | normalizador | sma_sombra | 750 (650–850) | 100% | 0.0 | 0.0 | 54.7 |
+| {A0, A1} × {B0} | normalizador | sma_contagem | 900 (850–1350) | 100% | 3.4 | 1.0 | 62.6 |
+| {A0, A1} × {B0} | normalizador | sma_sombra | 1025 (900–1100) | 100% | 1.0 | 0.0 | 61.8 |
 | {A0, A1} × {B0} | normalizador | central_informado | 900 (850–1350) | 100% | 3.4 | 1.0 | 62.6 |
 | {A0, A1, A2} × {B0} | ingenuo | sempre | 4950 (4950–4950) | 0% | 11.0 | 11.0 | 96.2 |
 | {A0, A1, A2} × {B0} | ingenuo | sma_contagem | 4950 (4950–4950) | 0% | 7.0 | 6.0 | 143.4 |
@@ -88,12 +88,12 @@ Diferença média das medianas: 3% (média de |log da razão| = 0.032); diferen�
 | {A0} × {B0, B1} | normalizador | sma_sombra | 750 (650–850) | 100% | 0.0 | 0.0 | 54.7 |
 | {A0} × {B0, B1} | normalizador | central_informado | 2225 (1825–2950) | 100% | 6.4 | 2.8 | 61.7 |
 | {A0, A1} × {B0, B1} | ingenuo | sempre | 4950 (4950–4950) | 0% | 13.0 | 12.0 | 68.9 |
-| {A0, A1} × {B0, B1} | ingenuo | sma_contagem | 4950 (4950–4950) | 0% | 7.0 | 7.0 | 66.3 |
-| {A0, A1} × {B0, B1} | ingenuo | sma_sombra | 750 (650–850) | 100% | 0.0 | 0.0 | 54.7 |
+| {A0, A1} × {B0, B1} | ingenuo | sma_contagem | 4950 (4950–4950) | 0% | 13.0 | 12.0 | 67.4 |
+| {A0, A1} × {B0, B1} | ingenuo | sma_sombra | 4950 (4950–4950) | 17% | 9.8 | 8.0 | 68.2 |
 | {A0, A1} × {B0, B1} | ingenuo | central_informado | 4950 (4950–4950) | 0% | 2.0 | 2.0 | 74.6 |
 | {A0, A1} × {B0, B1} | normalizador | sempre | 900 (850–1050) | 100% | 3.2 | 1.0 | 64.9 |
-| {A0, A1} × {B0, B1} | normalizador | sma_contagem | 4950 (4038–4950) | 37% | 6.4 | 3.9 | 66.2 |
-| {A0, A1} × {B0, B1} | normalizador | sma_sombra | 750 (650–850) | 100% | 0.0 | 0.0 | 54.7 |
+| {A0, A1} × {B0, B1} | normalizador | sma_contagem | 900 (850–1438) | 100% | 3.8 | 1.0 | 63.3 |
+| {A0, A1} × {B0, B1} | normalizador | sma_sombra | 1025 (900–1100) | 100% | 2.0 | 0.0 | 62.1 |
 | {A0, A1} × {B0, B1} | normalizador | central_informado | 4250 (3338–4838) | 80% | 9.5 | 3.0 | 68.6 |
 | {A0, A1, A2} × {B0, B1} (catálogo) | ingenuo | sempre | 4950 (4950–4950) | 0% | 13.0 | 12.0 | 105.3 |
 | {A0, A1, A2} × {B0, B1} (catálogo) | ingenuo | sma_contagem | 4950 (4950–4950) | 0% | 12.0 | 11.0 | 149.4 |
@@ -133,12 +133,12 @@ Diferença média das medianas: 3% (média de |log da razão| = 0.032); diferen�
 | {A0} × {B0} | normalizador | sma_sombra | 825 (650–950) | 100% | 0.0 | 0.0 | 54.7 |
 | {A0} × {B0} | normalizador | central_informado | 825 (650–950) | 100% | 0.0 | 0.0 | 54.7 |
 | {A0, A1} × {B0} | ingenuo | sempre | 18700 (17825–19738) | 100% | 40.1 | 23.3 | 63.3 |
-| {A0, A1} × {B0} | ingenuo | sma_contagem | 825 (650–950) | 100% | 0.0 | 0.0 | 54.7 |
-| {A0, A1} × {B0} | ingenuo | sma_sombra | 825 (650–950) | 100% | 0.0 | 0.0 | 54.7 |
+| {A0, A1} × {B0} | ingenuo | sma_contagem | 18400 (18200–19488) | 100% | 45.0 | 25.2 | 63.3 |
+| {A0, A1} × {B0} | ingenuo | sma_sombra | 16250 (14488–17800) | 100% | 24.2 | 11.7 | 63.7 |
 | {A0, A1} × {B0} | ingenuo | central_informado | 22900 (21750–24162) | 100% | 46.4 | 26.1 | 62.0 |
 | {A0, A1} × {B0} | normalizador | sempre | 1125 (812–1488) | 100% | 3.0 | 0.9 | 62.0 |
-| {A0, A1} × {B0} | normalizador | sma_contagem | 825 (650–950) | 100% | 0.0 | 0.0 | 54.7 |
-| {A0, A1} × {B0} | normalizador | sma_sombra | 825 (650–950) | 100% | 0.0 | 0.0 | 54.7 |
+| {A0, A1} × {B0} | normalizador | sma_contagem | 1300 (812–1400) | 100% | 3.3 | 0.9 | 61.9 |
+| {A0, A1} × {B0} | normalizador | sma_sombra | 1050 (900–1200) | 100% | 1.4 | 0.1 | 62.4 |
 | {A0, A1} × {B0} | normalizador | central_informado | 1300 (812–1400) | 100% | 3.3 | 0.9 | 61.9 |
 | {A0, A1, A2} × {B0} | ingenuo | sempre | 100000 (100000–100000) | 7% | 208.2 | 207.2 | 100.0 |
 | {A0, A1, A2} × {B0} | ingenuo | sma_contagem | 100000 (100000–100000) | 7% | 120.5 | 120.4 | 142.5 |
@@ -157,12 +157,12 @@ Diferença média das medianas: 3% (média de |log da razão| = 0.032); diferen�
 | {A0} × {B0, B1} | normalizador | sma_sombra | 825 (650–950) | 100% | 0.0 | 0.0 | 54.7 |
 | {A0} × {B0, B1} | normalizador | central_informado | 2725 (1912–3350) | 100% | 6.6 | 2.7 | 61.6 |
 | {A0, A1} × {B0, B1} | ingenuo | sempre | 26925 (25288–28000) | 100% | 63.4 | 37.3 | 68.2 |
-| {A0, A1} × {B0, B1} | ingenuo | sma_contagem | 37275 (33725–39050) | 100% | 49.5 | 28.9 | 66.2 |
-| {A0, A1} × {B0, B1} | ingenuo | sma_sombra | 825 (650–950) | 100% | 0.0 | 0.0 | 54.7 |
+| {A0, A1} × {B0, B1} | ingenuo | sma_contagem | 41950 (40038–42938) | 100% | 97.9 | 58.8 | 68.1 |
+| {A0, A1} × {B0, B1} | ingenuo | sma_sombra | 26075 (22412–27725) | 100% | 54.8 | 30.2 | 67.4 |
 | {A0, A1} × {B0, B1} | ingenuo | central_informado | 48025 (45288–53300) | 100% | 86.5 | 40.1 | 68.2 |
 | {A0, A1} × {B0, B1} | normalizador | sempre | 1025 (812–1725) | 100% | 3.7 | 0.9 | 64.7 |
-| {A0, A1} × {B0, B1} | normalizador | sma_contagem | 4200 (3500–5000) | 100% | 6.0 | 3.6 | 65.3 |
-| {A0, A1} × {B0, B1} | normalizador | sma_sombra | 825 (650–950) | 100% | 0.0 | 0.0 | 54.7 |
+| {A0, A1} × {B0, B1} | normalizador | sma_contagem | 1325 (812–1800) | 100% | 3.9 | 0.9 | 63.3 |
+| {A0, A1} × {B0, B1} | normalizador | sma_sombra | 1050 (900–1200) | 100% | 2.6 | 0.1 | 63.1 |
 | {A0, A1} × {B0, B1} | normalizador | central_informado | 2725 (2462–3875) | 100% | 7.3 | 2.8 | 68.7 |
 | {A0, A1, A2} × {B0, B1} (catálogo) | ingenuo | sempre | 100000 (100000–100000) | 7% | 233.4 | 232.4 | 103.2 |
 | {A0, A1, A2} × {B0, B1} (catálogo) | ingenuo | sma_contagem | 100000 (100000–100000) | 7% | 233.4 | 232.4 | 147.6 |
@@ -284,16 +284,16 @@ Duração de uma troca em cifragens = (t_verif + t_reconf) × taxa, arredondada 
 | continua | ingenuo | 500 (50 ms) | central_justo_sombra | 4950 (1762–4950) | 27% | 4.3 | 136.6 |
 | continua | ingenuo | 500 (50 ms) | central_informado | 4950 (4950–4950) | 7% | 1.9 | 160.4 |
 | continua | ingenuo | 650 (65 ms) | sempre | 4950 (650–4950) | 47% | 4.9 | 77.5 |
-| continua | ingenuo | 650 (65 ms) | sma_contagem | 4950 (650–4950) | 47% | 1.7 | 113.1 |
-| continua | ingenuo | 650 (65 ms) | sma_sombra | 750 (650–4950) | 57% | 1.4 | 101.8 |
-| continua | ingenuo | 650 (65 ms) | central_justo_contagem | 4950 (650–4950) | 47% | 1.7 | 105.4 |
-| continua | ingenuo | 650 (65 ms) | central_justo_sombra | 750 (650–4950) | 57% | 1.4 | 101.8 |
+| continua | ingenuo | 650 (65 ms) | sma_contagem | 4950 (650–4950) | 47% | 4.9 | 101.2 |
+| continua | ingenuo | 650 (65 ms) | sma_sombra | 750 (650–4950) | 57% | 2.6 | 101.8 |
+| continua | ingenuo | 650 (65 ms) | central_justo_contagem | 4950 (650–4950) | 47% | 4.9 | 97.6 |
+| continua | ingenuo | 650 (65 ms) | central_justo_sombra | 750 (650–4950) | 57% | 2.6 | 101.8 |
 | continua | ingenuo | 650 (65 ms) | central_informado | 4950 (650–4950) | 47% | 1.7 | 113.1 |
 | continua | ingenuo | 850 (83 ms) | sempre | 750 (650–850) | 83% | 1.9 | 63.2 |
-| continua | ingenuo | 850 (83 ms) | sma_contagem | 750 (650–850) | 83% | 1.2 | 72.1 |
-| continua | ingenuo | 850 (83 ms) | sma_sombra | 750 (650–850) | 87% | 1.1 | 68.5 |
-| continua | ingenuo | 850 (83 ms) | central_justo_contagem | 750 (650–850) | 83% | 1.2 | 69.0 |
-| continua | ingenuo | 850 (83 ms) | central_justo_sombra | 750 (650–850) | 87% | 1.1 | 68.5 |
+| continua | ingenuo | 850 (83 ms) | sma_contagem | 750 (650–850) | 83% | 1.9 | 69.0 |
+| continua | ingenuo | 850 (83 ms) | sma_sombra | 750 (650–850) | 87% | 1.4 | 68.5 |
+| continua | ingenuo | 850 (83 ms) | central_justo_contagem | 750 (650–850) | 83% | 1.9 | 66.5 |
+| continua | ingenuo | 850 (83 ms) | central_justo_sombra | 750 (650–850) | 87% | 1.4 | 68.5 |
 | continua | ingenuo | 850 (83 ms) | central_informado | 750 (650–850) | 83% | 1.2 | 72.1 |
 | continua | normalizador | independe | nunca | 750 (650–850) | 100% | 0.0 | 54.7 |
 | continua | normalizador | independe | mais_seguro_fixo | 4950 (4950–4950) | 0% | 0.0 | 182.2 |
@@ -341,16 +341,16 @@ Duração de uma troca em cifragens = (t_verif + t_reconf) × taxa, arredondada 
 | continua | normalizador | 500 (50 ms) | central_justo_sombra | 4950 (1662–4950) | 30% | 4.3 | 136.6 |
 | continua | normalizador | 500 (50 ms) | central_informado | 4950 (4950–4950) | 10% | 5.5 | 88.7 |
 | continua | normalizador | 650 (65 ms) | sempre | 750 (650–1200) | 97% | 1.9 | 59.6 |
-| continua | normalizador | 650 (65 ms) | sma_contagem | 4950 (650–4950) | 47% | 1.7 | 113.1 |
-| continua | normalizador | 650 (65 ms) | sma_sombra | 750 (650–4950) | 60% | 1.4 | 101.1 |
-| continua | normalizador | 650 (65 ms) | central_justo_contagem | 775 (650–4950) | 53% | 1.7 | 99.2 |
-| continua | normalizador | 650 (65 ms) | central_justo_sombra | 750 (650–4950) | 60% | 1.4 | 101.1 |
+| continua | normalizador | 650 (65 ms) | sma_contagem | 4950 (650–4950) | 47% | 4.9 | 101.2 |
+| continua | normalizador | 650 (65 ms) | sma_sombra | 750 (650–4950) | 60% | 2.5 | 101.1 |
+| continua | normalizador | 650 (65 ms) | central_justo_contagem | 775 (650–4950) | 53% | 4.5 | 92.4 |
+| continua | normalizador | 650 (65 ms) | central_justo_sombra | 750 (650–4950) | 60% | 2.5 | 101.1 |
 | continua | normalizador | 650 (65 ms) | central_informado | 775 (650–4950) | 53% | 3.5 | 75.3 |
 | continua | normalizador | 850 (83 ms) | sempre | 750 (650–850) | 100% | 1.2 | 55.4 |
-| continua | normalizador | 850 (83 ms) | sma_contagem | 750 (650–850) | 83% | 1.2 | 72.1 |
-| continua | normalizador | 850 (83 ms) | sma_sombra | 750 (650–850) | 87% | 1.1 | 68.5 |
-| continua | normalizador | 850 (83 ms) | central_justo_contagem | 750 (650–850) | 87% | 1.2 | 66.2 |
-| continua | normalizador | 850 (83 ms) | central_justo_sombra | 750 (650–850) | 87% | 1.1 | 68.5 |
+| continua | normalizador | 850 (83 ms) | sma_contagem | 750 (650–850) | 83% | 1.9 | 69.0 |
+| continua | normalizador | 850 (83 ms) | sma_sombra | 750 (650–850) | 87% | 1.4 | 68.5 |
+| continua | normalizador | 850 (83 ms) | central_justo_contagem | 750 (650–850) | 87% | 1.8 | 64.2 |
+| continua | normalizador | 850 (83 ms) | central_justo_sombra | 750 (650–850) | 87% | 1.4 | 68.5 |
 | continua | normalizador | 850 (83 ms) | central_informado | 750 (650–850) | 87% | 1.8 | 61.7 |
 
 ### O SMA compensa? Nível 1, por duração da troca
@@ -373,9 +373,9 @@ Cada Trigger contra o fixo_barato, o mais_seguro_fixo, o central justo da mesma 
 | continua | ingenuo | 400 (38 ms) | sombra | troca | troca | igual | troca | 30/30 |
 | continua | ingenuo | 500 (50 ms) | contagem | troca | troca | perde | compensa | 0/30 |
 | continua | ingenuo | 500 (50 ms) | sombra | perde | troca | igual | troca | 30/30 |
-| continua | ingenuo | 650 (65 ms) | contagem | perde | troca | perde | igual | 0/30 |
+| continua | ingenuo | 650 (65 ms) | contagem | perde | troca | perde | compensa | 0/30 |
 | continua | ingenuo | 650 (65 ms) | sombra | perde | troca | igual | troca | 30/30 |
-| continua | ingenuo | 850 (83 ms) | contagem | perde | troca | perde | igual | 0/30 |
+| continua | ingenuo | 850 (83 ms) | contagem | troca | troca | perde | compensa | 0/30 |
 | continua | ingenuo | 850 (83 ms) | sombra | troca | troca | igual | troca | 30/30 |
 | continua | normalizador | 50 (0,96 ms) | contagem | troca | troca | troca | troca | 0/30 |
 | continua | normalizador | 50 (0,96 ms) | sombra | troca | troca | igual | troca | 30/30 |
@@ -393,7 +393,7 @@ Cada Trigger contra o fixo_barato, o mais_seguro_fixo, o central justo da mesma 
 | continua | normalizador | 500 (50 ms) | sombra | perde | troca | igual | perde | 30/30 |
 | continua | normalizador | 650 (65 ms) | contagem | perde | troca | troca | troca | 0/30 |
 | continua | normalizador | 650 (65 ms) | sombra | perde | troca | igual | perde | 30/30 |
-| continua | normalizador | 850 (83 ms) | contagem | perde | troca | troca | troca | 0/30 |
+| continua | normalizador | 850 (83 ms) | contagem | troca | troca | troca | troca | 0/30 |
 | continua | normalizador | 850 (83 ms) | sombra | troca | troca | igual | perde | 30/30 |
 
 ### Duração da troca, nível 2 (modelo-limite, até 100.000 cifragens)
@@ -448,16 +448,16 @@ Duração de uma troca em cifragens = (t_verif + t_reconf) × taxa, arredondada 
 | continua | ingenuo | 500 (50 ms) | central_justo_sombra | 100000 (100000–100000) | 23% | 134.9 | 115.4 |
 | continua | ingenuo | 500 (50 ms) | central_informado | 100000 (100000–100000) | 10% | 3.7 | 83.1 |
 | continua | ingenuo | 650 (65 ms) | sempre | 100000 (650–100000) | 40% | 92.9 | 85.8 |
-| continua | ingenuo | 650 (65 ms) | sma_contagem | 42025 (650–46188) | 100% | 1.7 | 130.0 |
-| continua | ingenuo | 650 (65 ms) | sma_sombra | 42325 (650–47138) | 100% | 1.6 | 130.0 |
-| continua | ingenuo | 650 (65 ms) | central_justo_contagem | 53925 (650–57325) | 100% | 1.7 | 129.5 |
-| continua | ingenuo | 650 (65 ms) | central_justo_sombra | 42325 (650–47138) | 100% | 1.6 | 130.0 |
+| continua | ingenuo | 650 (65 ms) | sma_contagem | 100000 (650–100000) | 40% | 92.9 | 114.3 |
+| continua | ingenuo | 650 (65 ms) | sma_sombra | 100000 (650–100000) | 40% | 88.9 | 99.7 |
+| continua | ingenuo | 650 (65 ms) | central_justo_contagem | 100000 (650–100000) | 40% | 92.9 | 114.0 |
+| continua | ingenuo | 650 (65 ms) | central_justo_sombra | 100000 (650–100000) | 40% | 84.3 | 102.4 |
 | continua | ingenuo | 650 (65 ms) | central_informado | 100000 (650–100000) | 40% | 2.9 | 75.8 |
 | continua | ingenuo | 850 (83 ms) | sempre | 825 (650–100000) | 70% | 36.2 | 70.2 |
-| continua | ingenuo | 850 (83 ms) | sma_contagem | 825 (650–45462) | 100% | 1.4 | 92.3 |
-| continua | ingenuo | 850 (83 ms) | sma_sombra | 825 (650–950) | 100% | 1.2 | 83.9 |
-| continua | ingenuo | 850 (83 ms) | central_justo_contagem | 825 (650–59488) | 100% | 1.4 | 92.0 |
-| continua | ingenuo | 850 (83 ms) | central_justo_sombra | 825 (650–950) | 100% | 1.2 | 83.9 |
+| continua | ingenuo | 850 (83 ms) | sma_contagem | 825 (650–100000) | 70% | 36.2 | 84.5 |
+| continua | ingenuo | 850 (83 ms) | sma_sombra | 825 (650–950) | 77% | 27.4 | 72.0 |
+| continua | ingenuo | 850 (83 ms) | central_justo_contagem | 825 (650–100000) | 70% | 36.2 | 84.3 |
+| continua | ingenuo | 850 (83 ms) | central_justo_sombra | 825 (650–950) | 77% | 26.5 | 72.2 |
 | continua | ingenuo | 850 (83 ms) | central_informado | 825 (650–100000) | 70% | 2.0 | 66.5 |
 | continua | normalizador | independe | nunca | 825 (650–950) | 100% | 0.0 | 54.7 |
 | continua | normalizador | independe | mais_seguro_fixo (*) | 7950 (7125–9025) | 100% | 0.0 | 182.2 |
@@ -505,16 +505,16 @@ Duração de uma troca em cifragens = (t_verif + t_reconf) × taxa, arredondada 
 | continua | normalizador | 500 (50 ms) | central_justo_sombra | 3975 (2925–4838) | 100% | 5.1 | 138.6 |
 | continua | normalizador | 500 (50 ms) | central_informado | 8550 (7300–10300) | 100% | 12.9 | 99.5 |
 | continua | normalizador | 650 (65 ms) | sempre | 1050 (650–1250) | 100% | 1.8 | 59.3 |
-| continua | normalizador | 650 (65 ms) | sma_contagem | 5450 (650–8138) | 100% | 1.7 | 123.7 |
-| continua | normalizador | 650 (65 ms) | sma_sombra | 4725 (650–6750) | 100% | 1.6 | 122.2 |
-| continua | normalizador | 650 (65 ms) | central_justo_contagem | 5350 (650–7900) | 100% | 1.7 | 114.4 |
-| continua | normalizador | 650 (65 ms) | central_justo_sombra | 4725 (650–6750) | 100% | 1.6 | 122.2 |
+| continua | normalizador | 650 (65 ms) | sma_contagem | 4700 (650–6125) | 100% | 6.5 | 108.3 |
+| continua | normalizador | 650 (65 ms) | sma_sombra | 3575 (650–4875) | 100% | 3.6 | 118.3 |
+| continua | normalizador | 650 (65 ms) | central_justo_contagem | 4300 (650–6112) | 100% | 6.0 | 101.3 |
+| continua | normalizador | 650 (65 ms) | central_justo_sombra | 3575 (650–4875) | 100% | 3.6 | 118.3 |
 | continua | normalizador | 650 (65 ms) | central_informado | 5250 (650–9388) | 100% | 7.4 | 85.7 |
 | continua | normalizador | 850 (83 ms) | sempre | 825 (650–950) | 100% | 1.4 | 56.3 |
-| continua | normalizador | 850 (83 ms) | sma_contagem | 825 (650–4925) | 100% | 1.4 | 88.0 |
-| continua | normalizador | 850 (83 ms) | sma_sombra | 825 (650–950) | 100% | 1.2 | 80.3 |
-| continua | normalizador | 850 (83 ms) | central_justo_contagem | 825 (650–950) | 100% | 1.4 | 75.0 |
-| continua | normalizador | 850 (83 ms) | central_justo_sombra | 825 (650–950) | 100% | 1.2 | 80.0 |
+| continua | normalizador | 850 (83 ms) | sma_contagem | 825 (650–4450) | 100% | 3.1 | 80.5 |
+| continua | normalizador | 850 (83 ms) | sma_sombra | 825 (650–950) | 100% | 2.1 | 79.3 |
+| continua | normalizador | 850 (83 ms) | central_justo_contagem | 825 (650–950) | 100% | 2.6 | 70.9 |
+| continua | normalizador | 850 (83 ms) | central_justo_sombra | 825 (650–950) | 100% | 2.0 | 79.3 |
 | continua | normalizador | 850 (83 ms) | central_informado | 825 (650–950) | 100% | 3.4 | 66.8 |
 | intermitente | ingenuo | independe | nunca | 3925 (1912–5938) | 100% | 0.0 | 54.7 |
 | intermitente | ingenuo | independe | mais_seguro_fixo (*) | 28775 (23112–33788) | 100% | 0.0 | 182.2 |
@@ -562,16 +562,16 @@ Duração de uma troca em cifragens = (t_verif + t_reconf) × taxa, arredondada 
 | intermitente | ingenuo | 500 (50 ms) | central_justo_sombra | 100000 (100000–100000) | 23% | 136.7 | 138.7 |
 | intermitente | ingenuo | 500 (50 ms) | central_informado | 100000 (100000–100000) | 10% | 5.1 | 132.8 |
 | intermitente | ingenuo | 650 (65 ms) | sempre | 100000 (100000–100000) | 20% | 124.5 | 99.9 |
-| intermitente | ingenuo | 650 (65 ms) | sma_contagem | 31800 (24075–58350) | 90% | 2.0 | 175.0 |
-| intermitente | ingenuo | 650 (65 ms) | sma_sombra | 31550 (23438–60262) | 90% | 2.0 | 174.9 |
-| intermitente | ingenuo | 650 (65 ms) | central_justo_contagem | 63600 (31475–100000) | 70% | 2.0 | 174.0 |
-| intermitente | ingenuo | 650 (65 ms) | central_justo_sombra | 31550 (23438–60262) | 90% | 2.0 | 174.9 |
+| intermitente | ingenuo | 650 (65 ms) | sma_contagem | 100000 (100000–100000) | 3% | 148.9 | 150.7 |
+| intermitente | ingenuo | 650 (65 ms) | sma_sombra | 100000 (39812–100000) | 27% | 111.1 | 136.3 |
+| intermitente | ingenuo | 650 (65 ms) | central_justo_contagem | 100000 (100000–100000) | 3% | 148.9 | 150.2 |
+| intermitente | ingenuo | 650 (65 ms) | central_justo_sombra | 100000 (35425–100000) | 27% | 105.4 | 140.1 |
 | intermitente | ingenuo | 650 (65 ms) | central_informado | 100000 (9312–100000) | 30% | 3.0 | 116.0 |
 | intermitente | ingenuo | 850 (83 ms) | sempre | 100000 (7162–100000) | 33% | 80.2 | 95.8 |
-| intermitente | ingenuo | 850 (83 ms) | sma_contagem | 32175 (23338–77575) | 87% | 2.0 | 170.2 |
-| intermitente | ingenuo | 850 (83 ms) | sma_sombra | 32175 (23112–77575) | 87% | 1.9 | 170.1 |
-| intermitente | ingenuo | 850 (83 ms) | central_justo_contagem | 64175 (31475–100000) | 57% | 2.0 | 168.9 |
-| intermitente | ingenuo | 850 (83 ms) | central_justo_sombra | 31800 (23112–77575) | 87% | 1.9 | 170.1 |
+| intermitente | ingenuo | 850 (83 ms) | sma_contagem | 100000 (100000–100000) | 7% | 110.2 | 147.2 |
+| intermitente | ingenuo | 850 (83 ms) | sma_sombra | 100000 (100000–100000) | 23% | 89.7 | 129.3 |
+| intermitente | ingenuo | 850 (83 ms) | central_justo_contagem | 100000 (100000–100000) | 7% | 110.2 | 146.7 |
+| intermitente | ingenuo | 850 (83 ms) | central_justo_sombra | 100000 (100000–100000) | 23% | 85.6 | 133.3 |
 | intermitente | ingenuo | 850 (83 ms) | central_informado | 100000 (2525–100000) | 40% | 2.4 | 104.9 |
 | intermitente | normalizador | independe | nunca | 3925 (1912–5938) | 100% | 0.0 | 54.7 |
 | intermitente | normalizador | independe | mais_seguro_fixo (*) | 28775 (23112–33788) | 100% | 0.0 | 182.2 |
@@ -619,16 +619,16 @@ Duração de uma troca em cifragens = (t_verif + t_reconf) × taxa, arredondada 
 | intermitente | normalizador | 500 (50 ms) | central_justo_sombra | 20225 (10000–27688) | 100% | 30.9 | 152.4 |
 | intermitente | normalizador | 500 (50 ms) | central_informado | 26025 (18538–33675) | 100% | 27.0 | 109.5 |
 | intermitente | normalizador | 650 (65 ms) | sempre | 6175 (4825–13625) | 100% | 16.3 | 91.7 |
-| intermitente | normalizador | 650 (65 ms) | sma_contagem | 26575 (22312–32650) | 100% | 2.0 | 174.4 |
-| intermitente | normalizador | 650 (65 ms) | sma_sombra | 26550 (21300–32338) | 100% | 2.0 | 174.1 |
-| intermitente | normalizador | 650 (65 ms) | central_justo_contagem | 28750 (22312–32888) | 100% | 2.0 | 171.6 |
-| intermitente | normalizador | 650 (65 ms) | central_justo_sombra | 26550 (21300–32338) | 100% | 2.0 | 174.1 |
+| intermitente | normalizador | 650 (65 ms) | sma_contagem | 22600 (15775–30662) | 100% | 34.8 | 148.4 |
+| intermitente | normalizador | 650 (65 ms) | sma_sombra | 18300 (9775–27338) | 100% | 25.2 | 149.6 |
+| intermitente | normalizador | 650 (65 ms) | central_justo_contagem | 22650 (13562–30875) | 100% | 35.3 | 145.9 |
+| intermitente | normalizador | 650 (65 ms) | central_justo_sombra | 17625 (9775–27488) | 100% | 24.3 | 153.7 |
 | intermitente | normalizador | 650 (65 ms) | central_informado | 20800 (4850–31800) | 100% | 19.2 | 96.6 |
 | intermitente | normalizador | 850 (83 ms) | sempre | 7225 (1562–19725) | 100% | 13.4 | 87.4 |
-| intermitente | normalizador | 850 (83 ms) | sma_contagem | 26575 (21300–32650) | 100% | 2.0 | 169.2 |
-| intermitente | normalizador | 850 (83 ms) | sma_sombra | 26575 (20638–32650) | 100% | 1.9 | 169.1 |
-| intermitente | normalizador | 850 (83 ms) | central_justo_contagem | 26850 (20638–32650) | 100% | 2.0 | 165.6 |
-| intermitente | normalizador | 850 (83 ms) | central_justo_sombra | 26575 (20638–32650) | 100% | 1.9 | 169.1 |
+| intermitente | normalizador | 850 (83 ms) | sma_contagem | 22100 (14212–25500) | 100% | 23.9 | 143.7 |
+| intermitente | normalizador | 850 (83 ms) | sma_sombra | 20100 (10075–28862) | 100% | 20.8 | 141.9 |
+| intermitente | normalizador | 850 (83 ms) | central_justo_contagem | 21450 (14362–30675) | 100% | 25.9 | 141.6 |
+| intermitente | normalizador | 850 (83 ms) | central_justo_sombra | 20600 (10075–28288) | 100% | 20.5 | 146.4 |
 | intermitente | normalizador | 850 (83 ms) | central_informado | 17900 (2525–30850) | 100% | 13.3 | 93.7 |
 
 (*) No nível 2, o mais_seguro_fixo (A2 + B1) nunca quebrou nos dados medidos; o juiz usa para ele a SUPOSIÇÃO pessimista (maior vazamento compatível), ver a calibração.
@@ -653,10 +653,10 @@ Cada Trigger contra o fixo_barato, o mais_seguro_fixo, o central justo da mesma 
 | continua | ingenuo | 400 (38 ms) | sombra | troca | compensa | compensa | perde | 4/30 |
 | continua | ingenuo | 500 (50 ms) | contagem | troca | compensa | perde | perde | 0/30 |
 | continua | ingenuo | 500 (50 ms) | sombra | troca | compensa | compensa | perde | 7/30 |
-| continua | ingenuo | 650 (65 ms) | contagem | perde † [troca] | compensa | perde | perde | 0/30 |
-| continua | ingenuo | 650 (65 ms) | sombra | perde † [troca] | compensa | igual | perde | 30/30 |
-| continua | ingenuo | 850 (83 ms) | contagem | perde | compensa † [troca] | perde | perde | 0/30 |
-| continua | ingenuo | 850 (83 ms) | sombra | perde | troca | perde | perde | 28/30 |
+| continua | ingenuo | 650 (65 ms) | contagem | troca | compensa | perde | perde | 0/30 |
+| continua | ingenuo | 650 (65 ms) | sombra | troca | compensa | compensa | perde | 12/30 |
+| continua | ingenuo | 850 (83 ms) | contagem | troca † [misto] | compensa † [misto] | perde | perde | 0/30 |
+| continua | ingenuo | 850 (83 ms) | sombra | misto | misto | compensa | perde | 23/30 |
 | continua | normalizador | 50 (0,96 ms) | contagem | troca | troca | compensa † [troca] | troca | 2/30 |
 | continua | normalizador | 50 (0,96 ms) | sombra | troca | troca | igual | troca | 30/30 |
 | continua | normalizador | 100 (10 ms) | contagem | troca | troca | troca | troca | 0/30 |
@@ -671,10 +671,10 @@ Cada Trigger contra o fixo_barato, o mais_seguro_fixo, o central justo da mesma 
 | continua | normalizador | 400 (38 ms) | sombra | perde | troca | igual | perde | 30/30 |
 | continua | normalizador | 500 (50 ms) | contagem | perde | troca | perde † [troca] | perde | 0/30 |
 | continua | normalizador | 500 (50 ms) | sombra | perde | troca | igual | perde | 30/30 |
-| continua | normalizador | 650 (65 ms) | contagem | perde | compensa † [troca] | perde † [troca] | perde † [troca] | 0/30 |
+| continua | normalizador | 650 (65 ms) | contagem | perde | troca | perde † [troca] | perde | 0/30 |
 | continua | normalizador | 650 (65 ms) | sombra | perde | troca | igual | perde | 30/30 |
 | continua | normalizador | 850 (83 ms) | contagem | perde | troca | perde | perde | 0/30 |
-| continua | normalizador | 850 (83 ms) | sombra | perde | troca | perde | perde | 28/30 |
+| continua | normalizador | 850 (83 ms) | sombra | perde | troca | perde | perde | 27/30 |
 | intermitente | ingenuo | 50 (0,96 ms) | contagem | compensa | compensa | perde | compensa | 0/30 |
 | intermitente | ingenuo | 50 (0,96 ms) | sombra | compensa | compensa | troca † [misto] | troca | 5/30 |
 | intermitente | ingenuo | 100 (10 ms) | contagem | compensa | compensa | compensa | compensa | 0/30 |
@@ -689,10 +689,10 @@ Cada Trigger contra o fixo_barato, o mais_seguro_fixo, o central justo da mesma 
 | intermitente | ingenuo | 400 (38 ms) | sombra | troca | compensa | compensa | perde | 5/30 |
 | intermitente | ingenuo | 500 (50 ms) | contagem | troca | compensa | perde | troca | 0/30 |
 | intermitente | ingenuo | 500 (50 ms) | sombra | troca | compensa | troca | perde | 6/30 |
-| intermitente | ingenuo | 650 (65 ms) | contagem | troca | compensa | perde | perde | 0/30 |
-| intermitente | ingenuo | 650 (65 ms) | sombra | troca | compensa | igual | perde | 30/30 |
-| intermitente | ingenuo | 850 (83 ms) | contagem | troca | compensa | perde | perde | 0/30 |
-| intermitente | ingenuo | 850 (83 ms) | sombra | troca | compensa | perde † [troca] | perde | 27/30 |
+| intermitente | ingenuo | 650 (65 ms) | contagem | troca | compensa | perde | troca | 0/30 |
+| intermitente | ingenuo | 650 (65 ms) | sombra | troca | compensa | compensa | troca | 7/30 |
+| intermitente | ingenuo | 850 (83 ms) | contagem | troca | compensa | perde | troca | 0/30 |
+| intermitente | ingenuo | 850 (83 ms) | sombra | troca | compensa | compensa | troca | 5/30 |
 | intermitente | normalizador | 50 (0,96 ms) | contagem | troca | troca | compensa † [troca] | troca | 0/30 |
 | intermitente | normalizador | 50 (0,96 ms) | sombra | troca | troca | perde † [troca] | troca | 12/30 |
 | intermitente | normalizador | 100 (10 ms) | contagem | troca | troca | perde | troca | 0/30 |
@@ -707,10 +707,10 @@ Cada Trigger contra o fixo_barato, o mais_seguro_fixo, o central justo da mesma 
 | intermitente | normalizador | 400 (38 ms) | sombra | perde | compensa † [troca] | compensa | perde | 7/30 |
 | intermitente | normalizador | 500 (50 ms) | contagem | perde | compensa † [troca] | perde | perde | 0/30 |
 | intermitente | normalizador | 500 (50 ms) | sombra | perde | compensa † [troca] | compensa † [troca] | perde | 8/30 |
-| intermitente | normalizador | 650 (65 ms) | contagem | perde † [troca] | compensa † [troca] | perde | perde † [troca] | 0/30 |
-| intermitente | normalizador | 650 (65 ms) | sombra | perde † [troca] | compensa † [troca] | igual | perde † [troca] | 30/30 |
-| intermitente | normalizador | 850 (83 ms) | contagem | perde † [troca] | compensa † [troca] | perde | perde † [troca] | 0/30 |
-| intermitente | normalizador | 850 (83 ms) | sombra | perde † [troca] | compensa † [troca] | perde | perde † [troca] | 27/30 |
+| intermitente | normalizador | 650 (65 ms) | contagem | perde | compensa † [troca] | perde | perde † [troca] | 0/30 |
+| intermitente | normalizador | 650 (65 ms) | sombra | perde | compensa † [troca] | compensa | perde | 10/30 |
+| intermitente | normalizador | 850 (83 ms) | contagem | perde | compensa † [troca] | perde † [troca] | perde † [troca] | 0/30 |
+| intermitente | normalizador | 850 (83 ms) | sombra | perde | compensa † [troca] | compensa † [troca] | perde † [troca] | 8/30 |
 
 ### Em que condições o SMA compensa (duração da troca)
 
@@ -727,10 +727,10 @@ Gerado das tabelas acima. "Nos três cenários" = nível 1 (ameaça contínua) e
 | mais_seguro_fixo | normalizador | contagem | 300†, 400† | 300†, 400†, 500†, 650†, 850† |
 | mais_seguro_fixo | normalizador | sombra | — | 300†, 400†, 500†, 650†, 850† |
 | central_justo | ingenuo | contagem | 300 | 100, 300 |
-| central_justo | ingenuo | sombra | — | 50, 100, 200, 250, 300, 400, 500 |
+| central_justo | ingenuo | sombra | — | 50, 100, 200, 250, 300, 400, 500, 650, 850 |
 | central_justo | normalizador | contagem | 300 | 50†, 300 |
-| central_justo | normalizador | sombra | — | 100†, 200†, 250, 300†, 400, 500† |
-| central_informado | ingenuo | contagem | — | 50, 100, 200, 250, 300, 400, 500 |
+| central_justo | normalizador | sombra | — | 100†, 200†, 250, 300†, 400, 500†, 650, 850† |
+| central_informado | ingenuo | contagem | — | 50, 100, 200, 250, 300, 400, 500, 650, 850 |
 | central_informado | ingenuo | sombra | — | 50 |
 | central_informado | normalizador | contagem | — | 300†, 400 |
 | central_informado | normalizador | sombra | — | — |
@@ -747,11 +747,11 @@ Classes contra os dois centrais, somadas nos três cenários e nas durações (u
 | contra | atacante | Trigger | igual | compensa | perde | troca | misto |
 |---|---|---|---|---|---|---|---|
 | central_justo | ingenuo | contagem | 0 | 5 | 22 | 0 | 0 |
-| central_justo | ingenuo | sombra | 7 | 12 | 6 | 2 | 0 |
+| central_justo | ingenuo | sombra | 5 | 16 | 4 | 2 | 0 |
 | central_justo | normalizador | contagem | 0 | 5 | 13 | 9 | 0 |
-| central_justo | normalizador | sombra | 15 | 8 | 4 | 0 | 0 |
-| central_informado | ingenuo | contagem | 2 | 9 | 7 | 9 | 0 |
-| central_informado | ingenuo | sombra | 0 | 1 | 10 | 16 | 0 |
+| central_justo | normalizador | sombra | 14 | 10 | 3 | 0 | 0 |
+| central_informado | ingenuo | contagem | 0 | 11 | 5 | 11 | 0 |
+| central_informado | ingenuo | sombra | 0 | 1 | 8 | 18 | 0 |
 | central_informado | normalizador | contagem | 0 | 3 | 9 | 15 | 0 |
 | central_informado | normalizador | sombra | 0 | 0 | 13 | 14 | 0 |
 
@@ -892,7 +892,7 @@ Organização: cada Trigger do SMA contra o central justo da mesma variante (a m
 | 10.0 | ingenuo | sma_sombra | 100000 (100000–100000) | 23% | 144.5 | 142.8 | 111.5 |
 | 10.0 | normalizador | sma_contagem | 6200 (4825–7062) | 100% | 11.3 | 5.3 | 137.1 |
 | 10.0 | normalizador | sma_sombra | 3975 (2925–4838) | 100% | 5.1 | 1.5 | 138.6 |
-| 40.0 | ingenuo | sma_contagem | 825 (650–46725) | 100% | 1.5 | 0.4 | 104.8 |
-| 40.0 | ingenuo | sma_sombra | 825 (650–46625) | 100% | 1.4 | 0.4 | 100.6 |
-| 40.0 | normalizador | sma_contagem | 825 (650–5500) | 100% | 1.5 | 0.4 | 99.4 |
-| 40.0 | normalizador | sma_sombra | 825 (650–4488) | 100% | 1.4 | 0.4 | 94.2 |
+| 40.0 | ingenuo | sma_contagem | 825 (650–100000) | 60% | 50.7 | 49.2 | 94.3 |
+| 40.0 | ingenuo | sma_sombra | 825 (650–100000) | 63% | 45.2 | 43.8 | 81.7 |
+| 40.0 | normalizador | sma_contagem | 825 (650–4838) | 100% | 4.0 | 1.6 | 89.5 |
+| 40.0 | normalizador | sma_sombra | 825 (650–3875) | 100% | 2.4 | 0.6 | 92.7 |

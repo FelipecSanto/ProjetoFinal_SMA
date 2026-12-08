@@ -76,6 +76,7 @@ def rodar_sma(cfg: Config, params: ParametrosSMA | None = None, catalogo=None,
     escolha = LogicaEscolha(cfg.n_setores, cfg.orcamento)
     msgs: Counter = Counter()
     decisoes = []
+    a_caminho: list = []                        # sinais atrasados (atraso_sinal > 0): (passo de entrega, passo do sinal, sinal)
     log = registrar or (lambda _m: None)
     for _ in range(cfg.passos):
         if sim.encerrado:
@@ -89,11 +90,18 @@ def rodar_sma(cfg: Config, params: ParametrosSMA | None = None, catalogo=None,
                 msgs["melhor_troca"] += 1
                 escolha.receber_proposta(p, t)
                 log(f"[t={t}] (1) setor_{p.setor} propõe {p.ativo}->{p.novo} U={p.utilidade:.3f} custo={p.custo:g}")
-        # fase 2: Trigger
+        # fase 2: Trigger (com atraso_sinal > 0 o sinal chega à Escolha só depois desses passos; a latência
+        # sinal→troca continua contada a partir do passo em que o Trigger sinalizou)
         for sig in trig.perceber(perc.modulo, perc.potencia_W, perc.n_leituras, perc.amostras):
             msgs["sinal"] += 1
-            escolha.receber_sinal(sig, t)
             log(f"[t={t}] (3) Trigger sinaliza setor_{sig.setor} urgência={sig.urgencia:.2f}")
+            if params.atraso_sinal > 0:
+                a_caminho.append((t + params.atraso_sinal, t, sig))
+            else:
+                escolha.receber_sinal(sig, t)
+        while a_caminho and a_caminho[0][0] <= t:
+            _, t_origem, sig = a_caminho.pop(0)
+            escolha.receber_sinal(sig, t_origem)
         # fase 3: Escolha
         d = escolha.decidir(t, sim.icap_livre, perc.modulo)
         if d is not None:
