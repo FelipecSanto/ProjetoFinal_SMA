@@ -762,106 +762,106 @@ Classes contra os dois centrais, somadas nos três cenários e nas durações (u
 | 2 | continua | ingenuo | nunca | 825 (650–950) | 100% | 0.0 | 0.0 | 54.7 | 0 |
 | 2 | continua | ingenuo | sma_contagem | 100000 (100000–100000) | 7% | 233.4 | 232.4 | 147.6 | 817 |
 | 2 | continua | ingenuo | sma_sombra | 100000 (100000–100000) | 13% | 199.5 | 197.7 | 119.5 | 408 |
-| 2 | continua | ingenuo | central_justo_contagem | 100000 (100000–100000) | 7% | 233.4 | 232.4 | 147.4 | 3734 |
-| 2 | continua | ingenuo | central_justo_sombra | 100000 (100000–100000) | 13% | 183.0 | 181.3 | 121.5 | 3469 |
-| 2 | continua | ingenuo | central_informado | 100000 (100000–100000) | 7% | 3.8 | 3.7 | 81.7 | 3734 |
+| 2 | continua | ingenuo | central_justo_contagem | 100000 (100000–100000) | 7% | 233.4 | 232.4 | 147.4 | 0 |
+| 2 | continua | ingenuo | central_justo_sombra | 100000 (100000–100000) | 13% | 183.0 | 181.3 | 121.5 | 0 |
+| 2 | continua | ingenuo | central_informado | 100000 (100000–100000) | 7% | 3.8 | 3.7 | 81.7 | 0 |
 | 2 | continua | normalizador | nunca | 825 (650–950) | 100% | 0.0 | 0.0 | 54.7 | 0 |
 | 2 | continua | normalizador | sma_contagem | 5925 (5038–7200) | 100% | 14.3 | 8.3 | 142.9 | 52 |
 | 2 | continua | normalizador | sma_sombra | 4375 (3425–4838) | 100% | 6.3 | 1.7 | 151.1 | 17 |
-| 2 | continua | normalizador | central_justo_contagem | 6450 (4812–7212) | 100% | 14.8 | 8.3 | 138.8 | 238 |
-| 2 | continua | normalizador | central_justo_sombra | 4375 (3425–4838) | 100% | 6.3 | 1.7 | 151.1 | 167 |
-| 2 | continua | normalizador | central_informado | 8450 (6200–10550) | 100% | 13.7 | 7.5 | 137.7 | 331 |
+| 2 | continua | normalizador | central_justo_contagem | 6450 (4812–7212) | 100% | 14.8 | 8.3 | 138.8 | 0 |
+| 2 | continua | normalizador | central_justo_sombra | 4375 (3425–4838) | 100% | 6.3 | 1.7 | 151.1 | 0 |
+| 2 | continua | normalizador | central_informado | 8450 (6200–10550) | 100% | 13.7 | 7.5 | 137.7 | 0 |
 | 2 | intermitente | ingenuo | nunca | 3925 (1912–5938) | 100% | 0.0 | 0.0 | 54.7 | 0 |
 | 2 | intermitente | ingenuo | sma_contagem | 100000 (100000–100000) | 0% | 250.0 | 249.0 | 154.2 | 875 |
 | 2 | intermitente | ingenuo | sma_sombra | 100000 (100000–100000) | 20% | 187.3 | 180.6 | 138.4 | 383 |
-| 2 | intermitente | ingenuo | central_justo_contagem | 100000 (100000–100000) | 0% | 250.0 | 249.0 | 154.1 | 4000 |
-| 2 | intermitente | ingenuo | central_justo_sombra | 100000 (100000–100000) | 23% | 166.2 | 159.6 | 141.8 | 3170 |
-| 2 | intermitente | ingenuo | central_informado | 100000 (100000–100000) | 7% | 4.4 | 4.3 | 130.5 | 3752 |
+| 2 | intermitente | ingenuo | central_justo_contagem | 100000 (100000–100000) | 0% | 250.0 | 249.0 | 154.1 | 0 |
+| 2 | intermitente | ingenuo | central_justo_sombra | 100000 (100000–100000) | 23% | 166.2 | 159.6 | 141.8 | 0 |
+| 2 | intermitente | ingenuo | central_informado | 100000 (100000–100000) | 7% | 4.4 | 4.3 | 130.5 | 0 |
 | 2 | intermitente | normalizador | nunca | 3925 (1912–5938) | 100% | 0.0 | 0.0 | 54.7 | 0 |
 | 2 | intermitente | normalizador | sma_contagem | 26075 (19850–31125) | 100% | 61.8 | 33.8 | 153.1 | 218 |
 | 2 | intermitente | normalizador | sma_sombra | 20800 (12562–30588) | 100% | 44.5 | 22.6 | 154.3 | 97 |
-| 2 | intermitente | normalizador | central_justo_contagem | 21525 (13375–30575) | 100% | 55.1 | 33.0 | 151.3 | 882 |
-| 2 | intermitente | normalizador | central_justo_sombra | 18100 (12412–27612) | 100% | 39.5 | 20.6 | 158.6 | 817 |
-| 2 | intermitente | normalizador | central_informado | 29000 (22238–35762) | 100% | 38.1 | 21.9 | 127.2 | 1153 |
+| 2 | intermitente | normalizador | central_justo_contagem | 21525 (13375–30575) | 100% | 55.1 | 33.0 | 151.3 | 0 |
+| 2 | intermitente | normalizador | central_justo_sombra | 18100 (12412–27612) | 100% | 39.5 | 20.6 | 158.6 | 0 |
+| 2 | intermitente | normalizador | central_informado | 29000 (22238–35762) | 100% | 38.1 | 21.9 | 127.2 | 0 |
 | 4 | continua | ingenuo | nunca | 650 (600–738) | 100% | 0.0 | 0.0 | 54.7 | 0 |
 | 4 | continua | ingenuo | sma_contagem | 700 (600–950) | 100% | 2.2 | 1.2 | 77.0 | 17 |
 | 4 | continua | ingenuo | sma_sombra | 800 (600–36450) | 83% | 60.1 | 56.2 | 93.7 | 134 |
-| 4 | continua | ingenuo | central_justo_contagem | 700 (600–100000) | 67% | 84.6 | 83.2 | 89.2 | 2698 |
-| 4 | continua | ingenuo | central_justo_sombra | 775 (600–100000) | 67% | 82.4 | 80.5 | 89.6 | 2700 |
-| 4 | continua | ingenuo | central_informado | 700 (600–950) | 100% | 2.2 | 1.2 | 77.0 | 59 |
+| 4 | continua | ingenuo | central_justo_contagem | 700 (600–100000) | 67% | 84.6 | 83.2 | 89.2 | 0 |
+| 4 | continua | ingenuo | central_justo_sombra | 775 (600–100000) | 67% | 82.4 | 80.5 | 89.6 | 0 |
+| 4 | continua | ingenuo | central_informado | 700 (600–950) | 100% | 2.2 | 1.2 | 77.0 | 0 |
 | 4 | continua | normalizador | nunca | 650 (600–738) | 100% | 0.0 | 0.0 | 54.7 | 0 |
 | 4 | continua | normalizador | sma_contagem | 700 (600–950) | 100% | 2.2 | 1.2 | 77.0 | 17 |
 | 4 | continua | normalizador | sma_sombra | 800 (600–3875) | 100% | 4.5 | 1.5 | 100.9 | 17 |
-| 4 | continua | normalizador | central_justo_contagem | 700 (600–5288) | 100% | 6.4 | 4.7 | 83.4 | 191 |
-| 4 | continua | normalizador | central_justo_sombra | 775 (600–3575) | 100% | 4.5 | 1.3 | 98.7 | 158 |
-| 4 | continua | normalizador | central_informado | 700 (600–950) | 100% | 2.2 | 1.2 | 61.0 | 59 |
+| 4 | continua | normalizador | central_justo_contagem | 700 (600–5288) | 100% | 6.4 | 4.7 | 83.4 | 0 |
+| 4 | continua | normalizador | central_justo_sombra | 775 (600–3575) | 100% | 4.5 | 1.3 | 98.7 | 0 |
+| 4 | continua | normalizador | central_informado | 700 (600–950) | 100% | 2.2 | 1.2 | 61.0 | 0 |
 | 4 | intermitente | ingenuo | nunca | 3325 (1488–5750) | 100% | 0.0 | 0.0 | 54.7 | 0 |
 | 4 | intermitente | ingenuo | sma_contagem | 100000 (100000–100000) | 17% | 208.9 | 207.8 | 141.8 | 844 |
 | 4 | intermitente | ingenuo | sma_sombra | 17450 (9700–96675) | 73% | 96.8 | 88.8 | 146.3 | 213 |
-| 4 | intermitente | ingenuo | central_justo_contagem | 100000 (100000–100000) | 0% | 250.0 | 248.9 | 153.8 | 8000 |
-| 4 | intermitente | ingenuo | central_justo_sombra | 100000 (9612–100000) | 43% | 146.1 | 139.3 | 142.6 | 4824 |
-| 4 | intermitente | ingenuo | central_informado | 4025 (1562–100000) | 70% | 4.6 | 3.4 | 85.2 | 2594 |
+| 4 | intermitente | ingenuo | central_justo_contagem | 100000 (100000–100000) | 0% | 250.0 | 248.9 | 153.8 | 0 |
+| 4 | intermitente | ingenuo | central_justo_sombra | 100000 (9612–100000) | 43% | 146.1 | 139.3 | 142.6 | 0 |
+| 4 | intermitente | ingenuo | central_informado | 4025 (1562–100000) | 70% | 4.6 | 3.4 | 85.2 | 0 |
 | 4 | intermitente | normalizador | nunca | 3325 (1488–5750) | 100% | 0.0 | 0.0 | 54.7 | 0 |
 | 4 | intermitente | normalizador | sma_contagem | 19875 (12575–30250) | 100% | 49.3 | 38.2 | 139.7 | 205 |
 | 4 | intermitente | normalizador | sma_sombra | 12600 (7250–18300) | 100% | 33.3 | 23.1 | 157.7 | 84 |
-| 4 | intermitente | normalizador | central_justo_contagem | 19600 (12638–25925) | 100% | 50.9 | 35.1 | 148.8 | 1610 |
-| 4 | intermitente | normalizador | central_justo_sombra | 12100 (7525–19138) | 100% | 31.7 | 21.9 | 157.1 | 1097 |
-| 4 | intermitente | normalizador | central_informado | 4025 (1562–18688) | 100% | 14.6 | 9.6 | 74.0 | 834 |
+| 4 | intermitente | normalizador | central_justo_contagem | 19600 (12638–25925) | 100% | 50.9 | 35.1 | 148.8 | 0 |
+| 4 | intermitente | normalizador | central_justo_sombra | 12100 (7525–19138) | 100% | 31.7 | 21.9 | 157.1 | 0 |
+| 4 | intermitente | normalizador | central_informado | 4025 (1562–18688) | 100% | 14.6 | 9.6 | 74.0 | 0 |
 | 8 | continua | ingenuo | nunca | 600 (500–650) | 100% | 0.0 | 0.0 | 54.7 | 0 |
 | 8 | continua | ingenuo | sma_contagem | 600 (512–650) | 100% | 1.9 | 0.9 | 61.8 | 33 |
 | 8 | continua | ingenuo | sma_sombra | 600 (500–688) | 100% | 1.9 | 0.3 | 60.9 | 18 |
-| 8 | continua | ingenuo | central_justo_contagem | 600 (512–650) | 100% | 1.9 | 0.8 | 55.7 | 93 |
-| 8 | continua | ingenuo | central_justo_sombra | 600 (500–688) | 100% | 1.9 | 0.4 | 61.0 | 94 |
-| 8 | continua | ingenuo | central_informado | 600 (512–650) | 100% | 1.9 | 0.9 | 61.8 | 93 |
+| 8 | continua | ingenuo | central_justo_contagem | 600 (512–650) | 100% | 1.9 | 0.8 | 55.7 | 0 |
+| 8 | continua | ingenuo | central_justo_sombra | 600 (500–688) | 100% | 1.9 | 0.4 | 61.0 | 0 |
+| 8 | continua | ingenuo | central_informado | 600 (512–650) | 100% | 1.9 | 0.9 | 61.8 | 0 |
 | 8 | continua | normalizador | nunca | 600 (500–650) | 100% | 0.0 | 0.0 | 54.7 | 0 |
 | 8 | continua | normalizador | sma_contagem | 600 (512–650) | 100% | 1.9 | 0.9 | 61.8 | 33 |
 | 8 | continua | normalizador | sma_sombra | 600 (500–688) | 100% | 1.9 | 0.3 | 60.9 | 18 |
-| 8 | continua | normalizador | central_justo_contagem | 600 (512–650) | 100% | 1.9 | 0.8 | 55.7 | 93 |
-| 8 | continua | normalizador | central_justo_sombra | 600 (500–688) | 100% | 1.9 | 0.4 | 61.0 | 94 |
-| 8 | continua | normalizador | central_informado | 600 (512–650) | 100% | 1.9 | 0.9 | 55.9 | 93 |
+| 8 | continua | normalizador | central_justo_contagem | 600 (512–650) | 100% | 1.9 | 0.8 | 55.7 | 0 |
+| 8 | continua | normalizador | central_justo_sombra | 600 (500–688) | 100% | 1.9 | 0.4 | 61.0 | 0 |
+| 8 | continua | normalizador | central_informado | 600 (512–650) | 100% | 1.9 | 0.9 | 55.9 | 0 |
 | 8 | intermitente | ingenuo | nunca | 3250 (1450–5262) | 100% | 0.0 | 0.0 | 54.7 | 0 |
 | 8 | intermitente | ingenuo | sma_contagem | 100000 (1450–100000) | 47% | 135.5 | 134.2 | 121.0 | 565 |
 | 8 | intermitente | ingenuo | sma_sombra | 9200 (1450–15375) | 100% | 37.0 | 30.3 | 142.8 | 111 |
-| 8 | intermitente | ingenuo | central_justo_contagem | 100000 (1450–100000) | 40% | 157.2 | 155.4 | 124.0 | 10048 |
-| 8 | intermitente | ingenuo | central_justo_sombra | 8600 (1450–14712) | 100% | 39.2 | 34.1 | 139.5 | 2483 |
-| 8 | intermitente | ingenuo | central_informado | 3250 (1450–5275) | 100% | 3.3 | 1.9 | 64.1 | 688 |
+| 8 | intermitente | ingenuo | central_justo_contagem | 100000 (1450–100000) | 40% | 157.2 | 155.4 | 124.0 | 0 |
+| 8 | intermitente | ingenuo | central_justo_sombra | 8600 (1450–14712) | 100% | 39.2 | 34.1 | 139.5 | 0 |
+| 8 | intermitente | ingenuo | central_informado | 3250 (1450–5275) | 100% | 3.3 | 1.9 | 64.1 | 0 |
 | 8 | intermitente | normalizador | nunca | 3250 (1450–5262) | 100% | 0.0 | 0.0 | 54.7 | 0 |
 | 8 | intermitente | normalizador | sma_contagem | 8500 (1450–30188) | 100% | 37.2 | 33.3 | 118.4 | 171 |
 | 8 | intermitente | normalizador | sma_sombra | 7600 (1450–13750) | 100% | 23.1 | 18.8 | 141.2 | 80 |
-| 8 | intermitente | normalizador | central_justo_contagem | 11125 (1450–18588) | 100% | 28.5 | 23.7 | 116.9 | 1799 |
-| 8 | intermitente | normalizador | central_justo_sombra | 7150 (1450–13475) | 100% | 23.6 | 19.9 | 138.9 | 1490 |
-| 8 | intermitente | normalizador | central_informado | 3250 (1450–5275) | 100% | 3.3 | 1.9 | 57.2 | 688 |
+| 8 | intermitente | normalizador | central_justo_contagem | 11125 (1450–18588) | 100% | 28.5 | 23.7 | 116.9 | 0 |
+| 8 | intermitente | normalizador | central_justo_sombra | 7150 (1450–13475) | 100% | 23.6 | 19.9 | 138.9 | 0 |
+| 8 | intermitente | normalizador | central_informado | 3250 (1450–5275) | 100% | 3.3 | 1.9 | 57.2 | 0 |
 
 ### QP3: efeito da organização e efeito da informação
 
-Organização: cada Trigger do SMA contra o central justo da mesma variante (a mesma informação; a decisão distribuída em três agentes ou centralizada em um). Informação: o central justo contra o central informado (a mesma decisão centralizada; o informado sabe se a ameaça está ativa, a composição dos traços do atacante e o rho de cada combinação). A classe é a do critério da QP1, do ponto de vista do primeiro: **compensa** = protege pelo menos tanto e gasta menos corrente; **perde** = o segundo protege pelo menos tanto e gasta igual ou menos; **troca** e **misto** como na QP1; **igual** = as mesmas trocas, nos mesmos passos, em todas as sementes (centralizar não muda a decisão, só as mensagens). Cada célula: mediana de cifragens até a chave (comprometidos, corrente). Mensagens: média por execução (o central conta 1 relato por setor por passo).
+Organização: cada Trigger do SMA contra o central justo da mesma variante (a mesma informação; a decisão distribuída em três agentes ou centralizada em um). Informação: o central justo contra o central informado (a mesma decisão centralizada; o informado sabe se a ameaça está ativa, a composição dos traços do atacante e o rho de cada combinação). A classe é a do critério da QP1, do ponto de vista do primeiro: **compensa** = protege pelo menos tanto e gasta menos corrente; **perde** = o segundo protege pelo menos tanto e gasta igual ou menos; **troca** e **misto** como na QP1; **igual** = as mesmas trocas, nos mesmos passos, em todas as sementes (centralizar não muda a decisão, só as mensagens). Cada célula: mediana de cifragens até a chave (comprometidos, corrente). Mensagens: média por execução (o central é um decisor só e não troca mensagens).
 
 | N | ameaça | atacante | variante | SMA | central justo | organização (SMA × justo) | decisões iguais | mensagens SMA / justo | central informado | informação (justo × informado) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2 | continua | ingenuo | contagem | 100000 (7%, 148 mA) | 100000 (7%, 147 mA) | perde | 0/30 | 817 / 3734 | 100000 (7%, 82 mA) | perde |
-| 2 | continua | ingenuo | sombra | 100000 (13%, 119 mA) | 100000 (13%, 122 mA) | compensa | 4/30 | 408 / 3469 | 100000 (7%, 82 mA) | perde |
-| 2 | continua | normalizador | contagem | 5925 (100%, 143 mA) | 6450 (100%, 139 mA) | perde | 0/30 | 52 / 238 | 8450 (100%, 138 mA) | perde |
-| 2 | continua | normalizador | sombra | 4375 (100%, 151 mA) | 4375 (100%, 151 mA) | igual | 30/30 | 17 / 167 | 8450 (100%, 138 mA) | perde |
-| 2 | intermitente | ingenuo | contagem | 100000 (0%, 154 mA) | 100000 (0%, 154 mA) | perde | 0/30 | 875 / 4000 | 100000 (7%, 130 mA) | troca |
-| 2 | intermitente | ingenuo | sombra | 100000 (20%, 138 mA) | 100000 (23%, 142 mA) | compensa | 5/30 | 383 / 3170 | 100000 (7%, 130 mA) | perde |
-| 2 | intermitente | normalizador | contagem | 26075 (100%, 153 mA) | 21525 (100%, 151 mA) | perde | 0/30 | 218 / 882 | 29000 (100%, 127 mA) | perde |
-| 2 | intermitente | normalizador | sombra | 20800 (100%, 154 mA) | 18100 (100%, 159 mA) | compensa | 7/30 | 97 / 817 | 29000 (100%, 127 mA) | perde |
-| 4 | continua | ingenuo | contagem | 700 (100%, 77 mA) | 700 (67%, 89 mA) | troca | 0/30 | 17 / 2698 | 700 (100%, 77 mA) | troca |
-| 4 | continua | ingenuo | sombra | 800 (83%, 94 mA) | 775 (67%, 90 mA) | perde | 18/30 | 134 / 2700 | 700 (100%, 77 mA) | troca |
-| 4 | continua | normalizador | contagem | 700 (100%, 77 mA) | 700 (100%, 83 mA) | compensa | 0/30 | 17 / 191 | 700 (100%, 61 mA) | perde |
-| 4 | continua | normalizador | sombra | 800 (100%, 101 mA) | 775 (100%, 99 mA) | perde | 20/30 | 17 / 158 | 700 (100%, 61 mA) | perde |
-| 4 | intermitente | ingenuo | contagem | 100000 (17%, 142 mA) | 100000 (0%, 154 mA) | troca | 0/30 | 844 / 8000 | 4025 (70%, 85 mA) | troca |
-| 4 | intermitente | ingenuo | sombra | 17450 (73%, 146 mA) | 100000 (43%, 143 mA) | perde | 2/30 | 213 / 4824 | 4025 (70%, 85 mA) | troca |
-| 4 | intermitente | normalizador | contagem | 19875 (100%, 140 mA) | 19600 (100%, 149 mA) | compensa | 0/30 | 205 / 1610 | 4025 (100%, 74 mA) | perde |
-| 4 | intermitente | normalizador | sombra | 12600 (100%, 158 mA) | 12100 (100%, 157 mA) | perde | 3/30 | 84 / 1097 | 4025 (100%, 74 mA) | perde |
-| 8 | continua | ingenuo | contagem | 600 (100%, 62 mA) | 600 (100%, 56 mA) | perde | 0/30 | 33 / 93 | 600 (100%, 62 mA) | compensa |
-| 8 | continua | ingenuo | sombra | 600 (100%, 61 mA) | 600 (100%, 61 mA) | compensa | 21/30 | 18 / 94 | 600 (100%, 62 mA) | compensa |
-| 8 | continua | normalizador | contagem | 600 (100%, 62 mA) | 600 (100%, 56 mA) | perde | 0/30 | 33 / 93 | 600 (100%, 56 mA) | compensa |
-| 8 | continua | normalizador | sombra | 600 (100%, 61 mA) | 600 (100%, 61 mA) | compensa | 21/30 | 18 / 94 | 600 (100%, 56 mA) | perde |
-| 8 | intermitente | ingenuo | contagem | 100000 (47%, 121 mA) | 100000 (40%, 124 mA) | troca | 0/30 | 565 / 10048 | 3250 (100%, 64 mA) | troca |
-| 8 | intermitente | ingenuo | sombra | 9200 (100%, 143 mA) | 8600 (100%, 140 mA) | perde | 4/30 | 111 / 2483 | 3250 (100%, 64 mA) | perde |
-| 8 | intermitente | normalizador | contagem | 8500 (100%, 118 mA) | 11125 (100%, 117 mA) | perde | 0/30 | 171 / 1799 | 3250 (100%, 57 mA) | perde |
-| 8 | intermitente | normalizador | sombra | 7600 (100%, 141 mA) | 7150 (100%, 139 mA) | perde | 4/30 | 80 / 1490 | 3250 (100%, 57 mA) | perde |
+| 2 | continua | ingenuo | contagem | 100000 (7%, 148 mA) | 100000 (7%, 147 mA) | perde | 0/30 | 817 / 0 | 100000 (7%, 82 mA) | perde |
+| 2 | continua | ingenuo | sombra | 100000 (13%, 119 mA) | 100000 (13%, 122 mA) | compensa | 4/30 | 408 / 0 | 100000 (7%, 82 mA) | perde |
+| 2 | continua | normalizador | contagem | 5925 (100%, 143 mA) | 6450 (100%, 139 mA) | perde | 0/30 | 52 / 0 | 8450 (100%, 138 mA) | perde |
+| 2 | continua | normalizador | sombra | 4375 (100%, 151 mA) | 4375 (100%, 151 mA) | igual | 30/30 | 17 / 0 | 8450 (100%, 138 mA) | perde |
+| 2 | intermitente | ingenuo | contagem | 100000 (0%, 154 mA) | 100000 (0%, 154 mA) | perde | 0/30 | 875 / 0 | 100000 (7%, 130 mA) | troca |
+| 2 | intermitente | ingenuo | sombra | 100000 (20%, 138 mA) | 100000 (23%, 142 mA) | compensa | 5/30 | 383 / 0 | 100000 (7%, 130 mA) | perde |
+| 2 | intermitente | normalizador | contagem | 26075 (100%, 153 mA) | 21525 (100%, 151 mA) | perde | 0/30 | 218 / 0 | 29000 (100%, 127 mA) | perde |
+| 2 | intermitente | normalizador | sombra | 20800 (100%, 154 mA) | 18100 (100%, 159 mA) | compensa | 7/30 | 97 / 0 | 29000 (100%, 127 mA) | perde |
+| 4 | continua | ingenuo | contagem | 700 (100%, 77 mA) | 700 (67%, 89 mA) | troca | 0/30 | 17 / 0 | 700 (100%, 77 mA) | troca |
+| 4 | continua | ingenuo | sombra | 800 (83%, 94 mA) | 775 (67%, 90 mA) | perde | 18/30 | 134 / 0 | 700 (100%, 77 mA) | troca |
+| 4 | continua | normalizador | contagem | 700 (100%, 77 mA) | 700 (100%, 83 mA) | compensa | 0/30 | 17 / 0 | 700 (100%, 61 mA) | perde |
+| 4 | continua | normalizador | sombra | 800 (100%, 101 mA) | 775 (100%, 99 mA) | perde | 20/30 | 17 / 0 | 700 (100%, 61 mA) | perde |
+| 4 | intermitente | ingenuo | contagem | 100000 (17%, 142 mA) | 100000 (0%, 154 mA) | troca | 0/30 | 844 / 0 | 4025 (70%, 85 mA) | troca |
+| 4 | intermitente | ingenuo | sombra | 17450 (73%, 146 mA) | 100000 (43%, 143 mA) | perde | 2/30 | 213 / 0 | 4025 (70%, 85 mA) | troca |
+| 4 | intermitente | normalizador | contagem | 19875 (100%, 140 mA) | 19600 (100%, 149 mA) | compensa | 0/30 | 205 / 0 | 4025 (100%, 74 mA) | perde |
+| 4 | intermitente | normalizador | sombra | 12600 (100%, 158 mA) | 12100 (100%, 157 mA) | perde | 3/30 | 84 / 0 | 4025 (100%, 74 mA) | perde |
+| 8 | continua | ingenuo | contagem | 600 (100%, 62 mA) | 600 (100%, 56 mA) | perde | 0/30 | 33 / 0 | 600 (100%, 62 mA) | compensa |
+| 8 | continua | ingenuo | sombra | 600 (100%, 61 mA) | 600 (100%, 61 mA) | compensa | 21/30 | 18 / 0 | 600 (100%, 62 mA) | compensa |
+| 8 | continua | normalizador | contagem | 600 (100%, 62 mA) | 600 (100%, 56 mA) | perde | 0/30 | 33 / 0 | 600 (100%, 56 mA) | compensa |
+| 8 | continua | normalizador | sombra | 600 (100%, 61 mA) | 600 (100%, 61 mA) | compensa | 21/30 | 18 / 0 | 600 (100%, 56 mA) | perde |
+| 8 | intermitente | ingenuo | contagem | 100000 (47%, 121 mA) | 100000 (40%, 124 mA) | troca | 0/30 | 565 / 0 | 3250 (100%, 64 mA) | troca |
+| 8 | intermitente | ingenuo | sombra | 9200 (100%, 143 mA) | 8600 (100%, 140 mA) | perde | 4/30 | 111 / 0 | 3250 (100%, 64 mA) | perde |
+| 8 | intermitente | normalizador | contagem | 8500 (100%, 118 mA) | 11125 (100%, 117 mA) | perde | 0/30 | 171 / 0 | 3250 (100%, 57 mA) | perde |
+| 8 | intermitente | normalizador | sombra | 7600 (100%, 141 mA) | 7150 (100%, 139 mA) | perde | 4/30 | 80 / 0 | 3250 (100%, 57 mA) | perde |
 
 ### Peso do custo de operação (corrente relativa à base) na utilidade do Setor (w3, suposição), nível 2
 

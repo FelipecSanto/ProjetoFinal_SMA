@@ -150,7 +150,7 @@ def rodar_central_justo(cfg: Config, variante: str = "contagem", params: Paramet
             break
         perc = sim.avancar()
         for setor, novo in central.decidir(perc):
-            ok, _ = sim.trocarmodulo(novo, setor, perc.t)
+            ok, _ = sim.trocarmodulo(novo, setor, central.quando_cruzou(setor, perc.t))
             if ok:
                 decisoes.append((perc.t, setor, novo))
                 log(f"[t={perc.t}] central_justo_{variante} executa trocarmodulo({novo}, setor_{setor}) "

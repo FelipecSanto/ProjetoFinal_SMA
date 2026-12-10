@@ -251,8 +251,7 @@ bitstream parcial do AES) e a chave é de teste.
 Níveis 1 e 2: `nunca` (nunca troca), `sempre` (uma troca atrás da outra, em rodízio), `mais_seguro_fixo` (cada
 setor no módulo de maior limite desde o início; em 2026, A2 + B1), `fixo_barato` (a configuração de menor
 corrente entre as que o CPA real não quebra em pelo menos metade das ordens; em 2026, A0 + B1; em 2025, nenhuma
-resiste e fica a base) e dois controladores centrais (QP3; os dois supõem 1 relato por setor por passo para
-contar mensagens):
+resiste e fica a base) e dois controladores centrais (QP3; cada um é um decisor só e não troca mensagens):
 
 - `central_informado` (em versões anteriores, `central`): informação completa. Vê se a ameaça está ativa, a
   composição dos traços que o atacante registrou e o rho_ef de cada configuração (o modelo do juiz, com o limite
@@ -306,9 +305,13 @@ longo do cenário (a energia de cada reconfiguração não entra).
 - QP3, separando organização e informação:
   - **Organização (SMA × central justo, a mesma informação):** com N = 2, centralizar não muda a proteção (a
     sombra decide igual ao SMA em todas as sementes contra o normalizador; nos outros casos, faixas sobrepostas e
-    até 4 mA de diferença), e o central manda de 4 a 10 vezes mais mensagens. Contra o normalizador, também não
-    muda com N = 4 e 8. Contra o ingênuo, com vários núcleos na mesma ICAP, ajuda (N = 4, ameaça contínua: 67% ×
-    83 a 100% de comprometidos), com mais trocas.
+    até 4 mA de diferença). Contra o normalizador, também não muda com N = 4 e 8. Contra o ingênuo, com vários
+    núcleos na mesma ICAP, o central ajuda (N = 4, ameaça contínua: 67% × 83 a 100% de comprometidos), com mais
+    trocas. A explicação provável é a regra dele, que olha duas trocas à frente (não testamos isso isolado).
+  - **Custos:** o central é um decisor só e não troca mensagens; o SMA troca de 17 a 875 por execução com N = 2
+    (é o custo de distribuir a decisão). A latência, contada nos dois desde que a urgência passa do limiar, é
+    parecida com N = 2; com 8 setores e ameaça intermitente, o SMA termina as trocas antes (contagem, ingênuo:
+    110 × 217 ms).
   - **Informação (central justo × central informado):** com N = 2, o informado protege mais contra o normalizador
     (8.450 × 4.375 a 6.450) e segura o ingênuo com 4 trocas em vez de ≈ 200. Com N = 4 e 8 na ameaça
     intermitente, fica pior que o justo: a regra dele atende só o núcleo mais avançado.

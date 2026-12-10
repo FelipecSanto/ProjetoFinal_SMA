@@ -35,7 +35,13 @@ SMA nem este central conhecem o vazamento de um módulo antes de ele entrar; só
 módulos de um mesmo setor dariam o mesmo plano. Escolher entre eles por outra regra mudaria o valor do módulo, e a
 comparação com o SMA misturaria o efeito da organização com o de outro critério de módulo.
 
-Mensagens: 1 relato por setor por passo (SUPOSIÇÃO, a mesma do central informado).
+Mensagens: nenhuma. O central é um decisor só: percebe o ambiente como os agentes (percepto não conta como
+mensagem, nem no SMA) e é ele mesmo quem manda trocar, então não precisa que os setores lhe contem nada. Até
+10/12/2026 contava-se 1 relato por setor por passo, uma suposição que inflava o número e favorecia o SMA.
+
+Latência: contada como a do SMA, desde o passo em que a urgência do setor passou do limiar (quando o Trigger
+sinalizaria) até a troca terminar, com a espera pela ICAP. Numa troca antecipada (abaixo do limiar), conta desde a
+decisão.
 """
 from __future__ import annotations
 
@@ -114,7 +120,9 @@ class CentralJusto:
         self.orcamento = float(orcamento)
         self.custo = float(custo_troca)
         self.proposta: list[str | None] = [None] * self.n     # módulo que o Setor proporia (maior utilidade)
-        self.mensagens = 0
+        self.mensagens = 0                                    # decisor único: não troca mensagens
+        self.cruzou: list[int | None] = [None] * self.n       # passo em que a urgência do setor passou do limiar
+        self._modulo_visto: list[str | None] = [None] * self.n
         self.antecipadas = 0                                  # trocas de um setor abaixo do limiar
         self.decisoes: list[tuple] = []                       # (t, setor, novo, urgência, motivo)
 
@@ -144,16 +152,28 @@ class CentralJusto:
         lim = [tr.limites[modulos[s]] for s in range(n)]
         return [(tr.exposicao[s] + self.ant) / lim[s] for s in range(n)], [1.0 / lim[s] for s in range(n)]
 
+    def _marcar_cruzamentos(self, perc: Percepcao, u: list) -> None:
+        for s in range(self.n):
+            if perc.modulo[s] != self._modulo_visto[s]:       # o setor trocou: o aviso anterior acabou
+                self._modulo_visto[s] = perc.modulo[s]
+                self.cruzou[s] = None
+            if self.cruzou[s] is None and u[s] >= self.limiar:
+                self.cruzou[s] = perc.t
+
+    def quando_cruzou(self, setor: int, agora: int) -> int:
+        """Passo a partir do qual se conta a latência de uma troca do setor decidida em `agora`."""
+        return agora if self.cruzou[setor] is None else self.cruzou[setor]
+
     # ------------------------------------------------------------ decisão (a organização)
     def decidir(self, perc: Percepcao) -> list:
-        self.mensagens += self.n                              # 1 relato por setor por passo
         self._perceber(perc)
+        u, r = self.urgencias(perc.modulo)
+        self._marcar_cruzamentos(perc, u)                     # só para medir a latência; não muda a decisão
         if not perc.icap_livre or self.custo > self.orcamento + 1e-9:
             return []
         eleg = [s for s in range(self.n) if self.proposta[s] is not None]
         if not eleg:
             return []
-        u, r = self.urgencias(perc.modulo)
         dB = self.d * self.B
         plano = {s: projetar(u, r, s, eleg, dB) for s in eleg}
         melhor = min(eleg, key=lambda s: (plano[s], self.setores[s].catalogo[self.proposta[s]].custo_oper_rel, s))

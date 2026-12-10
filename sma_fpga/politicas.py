@@ -215,8 +215,8 @@ class CentralInformado:
     núcleo mais avançado, escolhe, entre os setores desse núcleo e os módulos do catálogo, a troca que
     deixa o menor progresso projetado depois de mais 2 trocas de traços; desempata pela área.
     Usa o modelo do juiz (rho_ef de cada configuração) com o limite conservador dele (quantil de 10%).
-    Mensagens: 1 relato por setor por passo (SUPOSIÇÃO). Nas saídas dos níveis 1 e 2 chama-se central_informado (até a
-    tag pf-codigo-v2, "central"); o central com a informação do SMA é o central justo (central_justo.py).
+    Mensagens: nenhuma (decisor único, como o central justo). Nas saídas dos níveis 1 e 2 chama-se central_informado
+    (até a tag pf-codigo-v2, "central"); o central com a informação do SMA é o central justo (central_justo.py).
     """
 
     nome = "central_informado"
@@ -235,7 +235,6 @@ class CentralInformado:
         from .ambiente_limite import progresso_juiz
         import copy
         cfg = sim.cfg
-        self.mensagens += cfg.n_setores
         if not sim.icap_livre or cfg.custo_troca > sim.orcamento + 1e-9:
             return []
         B = cfg.cifragens_por_passo

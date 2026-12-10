@@ -613,7 +613,7 @@ troca. A interface é `iniciar(sim)` e `decidir(sim, percepcao) -> [(setor, mód
 | `mais_seguro_fixo` | [`MaisSeguroFixo`](sma_fpga/politicas.py#L81) | antes de começar, põe em cada setor o módulo de maior limite (A2 + B1) |
 | `fixo_barato` | [`FixoBarato`](sma_fpga/politicas.py#L98) | antes de começar, põe a combinação de **menor corrente** entre as que o CPA real não quebra em pelo menos metade das ordens (A0 + B1) |
 | `central_informado` | [`CentralInformado`](sma_fpga/politicas.py#L209) | controlador central com **informação completa** (referência ideal) |
-| `central_justo_*` | [`CentralJusto`](sma_fpga/central_justo.py#L96) | controlador central com a **mesma informação do SMA** |
+| `central_justo_*` | [`CentralJusto`](sma_fpga/central_justo.py#L102) | controlador central com a **mesma informação do SMA** |
 
 Usadas no modelo antigo ([`linhas_de_base`](sma_fpga/politicas.py#L265)):
 - [`Aleatoria`](sma_fpga/politicas.py#L61);
@@ -641,20 +641,22 @@ decisão (distribuída ou centralizada) do efeito da **informação**.
 
 O central justo é montado com as mesmas peças que o SMA monta ([`montar_central_justo`](sma_fpga/motor.py#L127)): o
 Trigger da variante, os Setores com o catálogo por módulo e os mesmos parâmetros. Durante a execução, ele recebe só a
-`Percepcao` ([`decidir`](sma_fpga/central_justo.py#L148)), e há teste de que ele não alcança o simulador. Supõe a
+`Percepcao` ([`decidir`](sma_fpga/central_justo.py#L168)), e há teste de que ele não alcança o simulador. Supõe a
 ameaça sempre ativa, como os Triggers.
 
 O que é igual ao SMA:
-- a urgência de cada setor é a do Trigger da mesma variante ([`urgencias`](sma_fpga/central_justo.py#L130));
+- a urgência de cada setor é a do Trigger da mesma variante ([`urgencias`](sma_fpga/central_justo.py#L138));
 - o módulo novo é o que o Setor proporia.
 
 O que muda é a organização. Com a ICAP livre, o central avalia todos os setores de uma vez. Para cada um, projeta as
 urgências de todos os setores se ele trocar agora e a fila da ICAP atender o próximo
-([`projetar`](sma_fpga/central_justo.py#L52)). Escolhe o plano com a menor urgência máxima; se houver empate, decide a
+([`projetar`](sma_fpga/central_justo.py#L58)). Escolhe o plano com a menor urgência máxima; se houver empate, decide a
 segunda maior, e assim por diante. Ele também pode trocar **antes** do limiar, se o plano sem troca mostrar que outro
-setor passaria do limite enquanto a ICAP estiver ocupada ([`conflito_sem_troca`](sma_fpga/central_justo.py#L74)).
+setor passaria do limite enquanto a ICAP estiver ocupada ([`conflito_sem_troca`](sma_fpga/central_justo.py#L80)).
 
-As mensagens contam 1 relato por setor por passo, que é a mesma suposição do informado.
+É um decisor só: recebe a `Percepcao` pronta e não troca mensagens (o informado também não). Para a latência
+sinal→troca ser comparável com a do SMA, ele anota o passo em que a urgência de cada setor passa do limiar
+([`quando_cruzou`](sma_fpga/central_justo.py#L163)) e a latência é contada desde ali; a anotação não muda a decisão.
 
 ---
 

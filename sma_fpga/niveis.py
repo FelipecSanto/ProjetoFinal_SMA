@@ -769,7 +769,7 @@ def qp3_efeitos_md(q3: list[dict]) -> str:
            "protege pelo menos tanto e gasta menos corrente; **perde** = o segundo protege pelo menos tanto e gasta igual "
            "ou menos; **troca** e **misto** como na QP1; **igual** = as mesmas trocas, nos mesmos passos, em todas as "
            "sementes (centralizar não muda a decisão, só as mensagens). Cada célula: mediana de cifragens até a chave "
-           "(comprometidos, corrente). Mensagens: média por execução (o central conta 1 relato por setor por passo).",
+           "(comprometidos, corrente). Mensagens: média por execução (o central é um decisor só e não troca mensagens).",
            "",
            "| N | ameaça | atacante | variante | SMA | central justo | organização (SMA × justo) | decisões iguais | "
            "mensagens SMA / justo | central informado | informação (justo × informado) |",

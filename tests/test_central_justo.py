@@ -134,6 +134,8 @@ def test_central_justo_troca_o_unico_setor_acima_do_limiar(cat):
     c = montar_central_justo("contagem", cfg, cat, criar_simulador(cfg, cat), parametros_sma(cfg))
     assert c.decidir(Percepcao(1, {0: "A0", 1: "B1"}, 0.05, 50, icap_livre=False)) == []   # ICAP ocupada: espera
     assert c.decidir(Percepcao(2, {0: "A0", 1: "B1"}, 0.05, 50, icap_livre=True)) == [(0, "A2")]
+    # a latência conta desde o passo em que o setor passou do limiar (1), e não desde a decisão (2)
+    assert c.quando_cruzou(0, 2) == 1 and c.quando_cruzou(1, 2) == 2
     # sombra: hipóteses (reg_load, sbox_load, reg_last, sbox_last); o setor A responde pelas sbox_*, o B pelas reg_*
     c = central_sombra(cat, cfg, [0.10, 0.70, 0.10, 0.20])
     assert c.decidir(Percepcao(1, {0: "A0", 1: "B1"}, 0.05, 50, True)) == [(0, "A2")]
@@ -148,7 +150,7 @@ def test_central_justo_nao_troca_sem_urgencia_projetada(cat):
     c = montar_central_justo("contagem", cfg, cat, criar_simulador(cfg, cat), parametros_sma(cfg))
     decisoes = [c.decidir(Percepcao(t, {0: "A2", 1: "B1"}, 0.05, 50, True)) for t in range(1, 20)]
     assert decisoes[:18] == [[]] * 18 and decisoes[18] == [(1, "B0")]
-    assert c.antecipadas == 0 and c.mensagens == 2 * 19
+    assert c.antecipadas == 0 and c.mensagens == 0
     # sombra com progresso baixo: nunca troca
     c = central_sombra(cat, cfg2(), [0.30, 0.40, 0.20, 0.10])
     assert all(c.decidir(Percepcao(t, {0: "A0", 1: "B0"}, 0.05, 50, True)) == [] for t in range(1, 30))
@@ -176,8 +178,9 @@ def test_central_justo_deterministico_por_semente(cat, banco, variante):
     cfg = cfg2(semente=5, ameaca="intermitente", n_setores=4, catalogos=catalogos_setores())
     a = rodar_central_justo(cfg, variante, parametros_sma(cfg), cat)
     assert a == rodar_central_justo(cfg, variante, parametros_sma(cfg), cat)
-    assert a["metricas"]["mensagens_total"] == 4 * a["metricas"]["passos"]      # 1 relato por setor por passo
+    assert a["metricas"]["mensagens_total"] == 0                                # decisor único
     assert a["metricas"]["n_trocas"] > 0
+    assert a["metricas"]["latencia_sinal_troca_passos"] >= a["metricas"]["passos_reconfig"]
     c1 = cfg1(semente=1)
     r1 = rodar_central_justo(c1, variante, parametros_sma(c1), cat, banco)
     assert r1 == rodar_central_justo(c1, variante, parametros_sma(c1), cat, banco)

@@ -122,7 +122,7 @@ def test_nivel1_central_e_os_dois_triggers_rodam(banco, cat):
                       banco=banco)
         assert r["metricas"]["cifragens"] > 0
     m = rodar_politica(cfg1(semente=1), CentralInformado(), cat, banco)["metricas"]
-    assert m["mensagens_total"] > 0
+    assert m["mensagens_total"] == 0 and m["n_trocas"] > 0
 
 
 # ------------------------------------------------------------------ nível 2
